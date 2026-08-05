@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  node-pty@1.1.0: c80f24eadc7b6c5577a4e86905864a08013a462263f884e1b73fbab7d246d91d
+
 importers:
 
   .:
@@ -203,7 +206,7 @@ importers:
         version: 1.6.5
       node-pty:
         specifier: ^1.1.0
-        version: 1.1.0
+        version: 1.1.0(patch_hash=c80f24eadc7b6c5577a4e86905864a08013a462263f884e1b73fbab7d246d91d)
       nxshell-ftp:
         specifier: ^0.3.11
         version: 0.3.11
@@ -14129,7 +14132,7 @@ snapshots:
       loader-utils: 2.0.4
       webpack: 5.109.2(clean-css@5.3.3)(cssnano@5.0.0(postcss@8.5.25))(csso@5.0.5)(html-minifier-terser@6.1.0)(postcss@5.2.17)(webpack-cli@5.1.4)
 
-  node-pty@1.1.0:
+  node-pty@1.1.0(patch_hash=c80f24eadc7b6c5577a4e86905864a08013a462263f884e1b73fbab7d246d91d):
     dependencies:
       node-addon-api: 7.1.0
 

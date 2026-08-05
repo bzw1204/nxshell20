@@ -1,4 +1,6 @@
+import { Buffer } from 'node:buffer'
 import * as os from 'node:os'
+import * as pty from 'node-pty'
 
 import { PROTOCOL_CAPS_MAP, PROTOCOLS } from '../../common/nxsys/consts'
 import { NxTerminal, NXTERMINAL_EVENTS } from '../../common/nxsys/terminal'
@@ -6,23 +8,29 @@ import { closeObject, createObjectHandle } from '../nxobjs'
 import { NxNodeServer } from './node'
 import { register } from './registry'
 
-let pty: any = null
-try {
-  pty = require('node-pty')
-} catch(e) {
-  console.log('node pty load failed', e)
-}
-
-const shell = (() => {
+/**
+ * 解析本地终端要启动的 shell 可执行文件路径。
+ *
+ * 必须返回绝对路径：node-pty 在 unix 下用 posix_spawnp 启动进程，
+ * 若传入裸名字（如 'zsh'）会依赖 PATH 搜索。Electron 从 Dock/Finder 启动时
+ * 继承的 PATH 往往不完整，导致 posix_spawnp 找不到可执行文件而失败。
+ *
+ * 优先级：用户配置的绝对路径 > process.env.SHELL（登录 shell）> 平台默认绝对路径。
+ */
+function resolveShell(preferred?: string): string {
   const platform = os.platform()
   if (platform === 'win32') {
-    return 'powershell.exe'
-  } else if (platform === 'darwin') {
-    return 'zsh'
-  } else {
-    return 'bash'
+    return preferred || 'powershell.exe'
   }
-})()
+  if (preferred && preferred.startsWith('/')) {
+    return preferred
+  }
+  if (process.env.SHELL) {
+    return process.env.SHELL
+  }
+  const fallbackName = preferred || (platform === 'darwin' ? 'zsh' : 'bash')
+  return `/bin/${fallbackName}`
+}
 
 declare const powertools: any
 
@@ -123,18 +131,7 @@ class LocalShellNodes extends NxNodeServer {
   }
 
   async _createConnection() {
-    const shellType = this.config?.shellType
-    let shell = shellType
-    if (!shell) {
-      const platform = os.platform()
-      if (platform === 'win32') {
-        shell = 'powershell.exe'
-      } else if (platform === 'darwin') {
-        shell = 'zsh'
-      } else {
-        shell = 'bash'
-      }
-    }
+    const shell = resolveShell(this.config?.shellType)
     const ptyProcess = pty.spawn(shell, [], {
       cols: 150,
       rows: 50,

@@ -6,6 +6,11 @@ import "./preloadIpc";
 import * as Core from "./Core";
 import { PROTOCOL_APP } from "./Protocol";
 
+// 关闭渲染进程的 CSP / unsafe-eval 安全警告（开发期输出，打包后本身也不会出现）。
+// 必须在主进程设置：渲染进程里 process.env 被 webpack 替换为只读对象，直接赋值会抛
+// "Cannot assign to read only property"。主进程设置后子渲染进程会继承该环境变量。
+process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = "true";
+
 let core_appinstance: any = null;
 
 app.on("window-all-closed", () => {

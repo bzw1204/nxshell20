@@ -14,3 +14,6 @@ allowBuilds:
   node-pty: true
   nxshell-ssh2: true
   vscode-material-icon-theme-js: true
+
+patchedDependencies:
+  node-pty@1.1.0: patches/node-pty@1.1.0.patch

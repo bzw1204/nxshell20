@@ -1,6 +1,3 @@
-// 关闭 Electron 渲染进程的 CSP / unsafe-eval 安全警告（仅开发期输出，打包后本身也不会再出现）
-process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true'
-
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import { createApp } from 'vue'
 import PtComponents from '@/components'
