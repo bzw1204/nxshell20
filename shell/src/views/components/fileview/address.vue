@@ -167,7 +167,7 @@ export default {
       this.$nextTick(() => {
         this.$refs.pathEditor.focus()
         this.$refs.pathEditor.selectionStart = 0
-        this.$refs.pathEditor.selectionLength = this.curPath.length
+        this.$refs.pathEditor.selectionEnd = this.curPath.length
       })
     },
 

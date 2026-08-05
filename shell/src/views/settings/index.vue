@@ -67,7 +67,7 @@ onMounted(() => {
             :xl="12"
             class="n-terminal-preview"
           >
-            <xterm-theme-list v-bindv-model:value="settingsForm.xtermTheme" :theme-options="settingsForm" />
+            <xterm-theme-list v-model:value="settingsForm.xtermTheme" :theme-options="settingsForm" />
           </el-col>
           <el-col :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
             <el-row :gutter="40" style="margin-bottom: 20px">

@@ -1,4 +1,4 @@
-import Buffer from 'node:buffer'
+import { Buffer } from 'node:buffer'
 import * as crypto from 'node:crypto'
 
 const algorithm = 'aes-256-ctr'

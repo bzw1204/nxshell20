@@ -16,6 +16,9 @@ const tsModule = {
 
 const resolve = {
   extensions: ['.ts', '.js', '.json'],
+  alias: {
+    '@': path.resolve(__dirname, 'src'),
+  },
 }
 
 const main = {

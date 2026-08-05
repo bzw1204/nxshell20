@@ -43,10 +43,11 @@ export default {
 <template>
   <div class="vnc-workspace">
     <PtEditorView
-      v-for="(sessId) in sessions"
+      v-for="(sessId, idx) in sessions"
       v-show="currentSessionId === sessId"
       :key="sessId"
       :session-id="sessId"
+      @remove-session="removeSession(idx)"
     />
   </div>
 </template>

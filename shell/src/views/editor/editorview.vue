@@ -13,6 +13,7 @@ import { xml } from '@codemirror/lang-xml'
 import { highlightSelectionMatches, SearchCursor } from '@codemirror/search'
 import { Compartment, EditorSelection, SelectionRange } from '@codemirror/state'
 import { EditorView, keymap, lineNumbers } from '@codemirror/view'
+import { ElNotification } from 'element-plus'
 import { storeToRefs } from 'pinia'
 import { getCurrentInstance, onMounted, ref, watchEffect } from 'vue'
 import { useNxTabsStore, useSettingStore } from '@/store'
@@ -21,10 +22,14 @@ import themes from './themes'
 const props = defineProps({
   mode: {
     type: String,
-    default: () => 'full'
+    default: 'full'
   },
-  sessionId: undefined
+  sessionId: {
+    type: Number,
+    required: true
+  }
 })
+const emit = defineEmits(['remove-session'])
 const fontSize = ref(16)
 const scale = ref(0)
 const editorValue = ref('')
@@ -111,7 +116,7 @@ async function save() {
     await sessionInstance.writeFileContent(editorValue.value)
     await sessionInstance.saveToRemote()
     oldValue.value = editorValue.value
-    proxy.$notify({
+    ElNotification({
       title: '编辑器保存',
       message: '修改内容已保存',
       type: 'success'
@@ -124,11 +129,7 @@ onMounted(async() => {
     return
   }
   sessionInstance.on('close', () => {
-    try {
-      proxy.$el.remove()
-    } catch(e) {
-      console.log('sftp editor instance remove error', e)
-    }
+    emit('remove-session')
   })
   await sessionInstance.init()
   const fileValue = await sessionInstance.readFileContent()
