@@ -25,7 +25,7 @@ class NxNodeServer extends NxNode {
   connections: any = Object.create(null)
   idGenerator: IdGenerator = new IdGenerator()
 
-  async _createConnection() {
+  async _createConnection(): Promise<unknown> {
   }
 
   _closeConnection(conn: any) {

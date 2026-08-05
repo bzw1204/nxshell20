@@ -1,55 +1,50 @@
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
-import * as util from 'node:util'
+import { Client } from 'nxshell-ssh2'
 import { SFTPFileSystem } from './fs/sftp'
 import { NxNodeServer } from './nodesimpl/node'
+
 import { createObjectHandle } from './nxobjs'
-
-if (typeof (util as any).isDate !== 'function') {
-  (util as any).isDate = (val: any) => val instanceof Date
-}
-
-const { Client } = require('nxshell-ssh2')
 
 class StandaloneNodeServer extends NxNodeServer {
   _config: any
 
   constructor(config: any) {
-  super('standalone-sftp', 'SSH2', config)
-  this._config = config
+    super('standalone-sftp', 'SSH2', config)
+    this._config = config
   }
 
   async _createConnection(): Promise<any> {
-  const sshSession = new Client()
-  const connConfig: any = {
-    host: this._config.host,
-    port: this._config.port || 22,
-    username: this._config.username
-  }
-
-  if (this._config.authType === 'publickey' && this._config.privateKey) {
-    let keyPath = this._config.privateKey
-    if (keyPath.startsWith('~')) {
-    keyPath = path.join(os.homedir(), keyPath.slice(1))
+    const sshSession = new Client()
+    const connConfig: any = {
+      host: this._config.host,
+      port: this._config.port || 22,
+      username: this._config.username
     }
-    connConfig.privateKey = fs.readFileSync(keyPath)
-    if (this._config.passphrase) {
-    connConfig.passphrase = this._config.passphrase
-    }
-  } else {
-    connConfig.password = this._config.password
-  }
 
-  return new Promise((resolve, reject) => {
-    sshSession.on('ready', () => resolve(sshSession))
-    sshSession.on('error', (err: any) => reject(err))
-    sshSession.connect(connConfig)
-  })
+    if (this._config.authType === 'publickey' && this._config.privateKey) {
+      let keyPath = this._config.privateKey
+      if (keyPath.startsWith('~')) {
+        keyPath = path.join(os.homedir(), keyPath.slice(1))
+      }
+      connConfig.privateKey = fs.readFileSync(keyPath)
+      if (this._config.passphrase) {
+        connConfig.passphrase = this._config.passphrase
+      }
+    } else {
+      connConfig.password = this._config.password
+    }
+
+    return new Promise((resolve, reject) => {
+      sshSession.on('ready', () => resolve(sshSession))
+      sshSession.on('error', (err: any) => reject(err))
+      sshSession.connect(connConfig)
+    })
   }
 
   _closeConnection(conn: any) {
-  conn.end()
+    conn.end()
   }
 }
 

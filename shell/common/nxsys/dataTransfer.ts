@@ -19,12 +19,12 @@ export interface NxTransferDataDesc {
 
 export interface NxTransferAnswers {
   overwrite: {
-  action: 'ask' | 'merge' | 'skip'
-  keep: boolean
+    action: 'ask' | 'merge' | 'skip'
+    keep: boolean
   }
   merge: {
-  action: 'ask' | 'overwrite' | 'skip'
-  keep: boolean
+    action: 'ask' | 'overwrite' | 'skip'
+    keep: boolean
   }
 }
 

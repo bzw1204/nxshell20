@@ -1,3 +1,4 @@
+import Buffer from 'node:buffer'
 import * as crypto from 'node:crypto'
 
 const algorithm = 'aes-256-ctr'
@@ -8,8 +9,8 @@ export function encrypt(text: string) {
   const cipher = crypto.createCipheriv(algorithm, secretKey, iv)
   const encrypted = Buffer.concat([cipher.update(text), cipher.final()])
   return {
-  iv: iv.toString('hex'),
-  content: encrypted.toString('hex')
+    iv: iv.toString('hex'),
+    content: encrypted.toString('hex')
   }
 }
 

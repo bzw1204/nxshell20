@@ -23,7 +23,9 @@
     "src/**/*.tsx",
     "src/**/*.vue",
     "src/types/**/*.d.ts",
-    "common/**/*.js"
+    "common/**/*.ts",
+    "ptservices/**/*.ts",
+    "ptservices/**/*.js"
   ],
   "vueCompilerOptions": {
     "target": 3,

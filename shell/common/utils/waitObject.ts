@@ -3,18 +3,18 @@ class WaitObject {
   reject: (e: any) => void = () => {}
   p: Promise<any> | null = null
   constructor() {
-  this.p = new Promise((resolve, reject) => {
-    this.resolve = (v: any) => {
-    resolve(v)
-    }
-    this.reject = (e: any) => {
-    reject(e)
-    }
-  })
+    this.p = new Promise((resolve, reject) => {
+      this.resolve = (v: any) => {
+        resolve(v)
+      }
+      this.reject = (e: any) => {
+        reject(e)
+      }
+    })
   }
 
   wait() {
-  return this.p!
+    return this.p!
   }
 }
 
