@@ -2,7 +2,7 @@ import { registerSessionFactory, SESSION_TYPES, SessionInterface } from './sessi
 
 class WelcomeSession extends SessionInterface {
   constructor() {
-    super('Welcome', SESSION_TYPES.WELCOME)
+  super('Welcome', SESSION_TYPES.WELCOME)
   }
 }
 

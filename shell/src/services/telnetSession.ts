@@ -32,149 +32,149 @@ class TelnetSession extends SessionInterface {
    * @param {String} [params.auth="password"] 认证方法
    */
   constructor(params: any) {
-    super(params.name, SESSION_TYPES.SHELL)
-    this.cfg = params
-    this.connId = params.connId
+  super(params.name, SESSION_TYPES.SHELL)
+  this.cfg = params
+  this.connId = params.connId
   }
 
   async init() {
-    this.emit('data', 'Connect to server ...\r\n\n')
+  this.emit('data', 'Connect to server ...\r\n\n')
 
-    this.clientReady = new WaitObject()
-    this.resize_window = async(cols: any, rows: any) => {
-      this.current_cols_rows = { cols, rows }
-      if (!this.clientReady) {
-        return
-      }
-      try {
-        await this.clientReady.wait()
-      } catch(e) {
-        return
-      }
-      if (!this.terminal) {
-        return
-      }
-      try {
-        await this.terminal.setWindowSize(cols, rows)
-      } catch(e) {
-        // terminal 已关闭时忽略 resize 失败
-      }
+  this.clientReady = new WaitObject()
+  this.resize_window = async(cols: any, rows: any) => {
+    this.current_cols_rows = { cols, rows }
+    if (!this.clientReady) {
+    return
     }
-    this.on('resize', this.resize_window)
-
-    let nodeInstance
     try {
-      nodeInstance = await createNodeSessionInstance(this.cfg.uuid, this.cfg)
-      await nodeInstance.init()
-    } catch(err: any) {
-      this.emit('data', 'Connect to server failed! \r\n')
-      this.emit('error', `Connect fail ${err.toString()}`)
-      return
+    await this.clientReady.wait()
+    } catch(e) {
+    return
     }
-
-    const service = powertools.getService()
-    const control = service.createChannel()
-
-    const unix_file = await service.getHsIPCHandle()
-    const channel = await powertools.createHsIPC(unix_file)
-
-    this.control_channel = control
-    this.data_channel = channel
-
-    this.control_channel_cb = (data: any) => {
-      if (data.type === 'error') {
-        this.emit('error', data.message)
-      } else {
-        this.emit('control', data)
-      }
+    if (!this.terminal) {
+    return
     }
-    this.data_channel_cb = (data: any) => {
-      this.emit('data', data)
-    }
-
-    this.control_channel.on('data', this.control_channel_cb)
-    this.data_channel.on('data', this.data_channel_cb)
-
-    this.send_data = async(data: any) => {
-      await this.data_channel.send(data)
-    }
-    this.on('send_data', this.send_data)
-
-    let terminal
     try {
-      /**
-       * @type {NxTerminalClient}
-       */
-      let connId = -1
-      if (this.connId >= 0) {
-        connId = this.connId
-      }
-      terminal = await nodeInstance.getTerminalInstance(connId, control.channelId)
-      await terminal.init()
-      this.clientReady.resolve()
-    } catch(err: any) {
-      // notify to frontend
-      const msg = err.toString()
-      this.emit('data', Buffer.from(msg))
-      return
+    await this.terminal.setWindowSize(cols, rows)
+    } catch(e) {
+    // terminal 已关闭时忽略 resize 失败
     }
-    this.terminal = terminal
+  }
+  this.on('resize', this.resize_window)
 
-    this.terminal.bindDataChannel(channel.channelId)
+  let nodeInstance
+  try {
+    nodeInstance = await createNodeSessionInstance(this.cfg.uuid, this.cfg)
+    await nodeInstance.init()
+  } catch(err: any) {
+    this.emit('data', 'Connect to server failed! \r\n')
+    this.emit('error', `Connect fail ${err.toString()}`)
+    return
+  }
+
+  const service = powertools.getService()
+  const control = service.createChannel()
+
+  const unix_file = await service.getHsIPCHandle()
+  const channel = await powertools.createHsIPC(unix_file)
+
+  this.control_channel = control
+  this.data_channel = channel
+
+  this.control_channel_cb = (data: any) => {
+    if (data.type === 'error') {
+    this.emit('error', data.message)
+    } else {
+    this.emit('control', data)
+    }
+  }
+  this.data_channel_cb = (data: any) => {
+    this.emit('data', data)
+  }
+
+  this.control_channel.on('data', this.control_channel_cb)
+  this.data_channel.on('data', this.data_channel_cb)
+
+  this.send_data = async(data: any) => {
+    await this.data_channel.send(data)
+  }
+  this.on('send_data', this.send_data)
+
+  let terminal
+  try {
+    /**
+     * @type {NxTerminalClient}
+     */
+    let connId = -1
+    if (this.connId >= 0) {
+    connId = this.connId
+    }
+    terminal = await nodeInstance.getTerminalInstance(connId, control.channelId)
+    await terminal.init()
+    this.clientReady.resolve()
+  } catch(err: any) {
+    // notify to frontend
+    const msg = err.toString()
+    this.emit('data', Buffer.from(msg))
+    return
+  }
+  this.terminal = terminal
+
+  this.terminal.bindDataChannel(channel.channelId)
   }
 
   async sendControlData(data: any) {
-    this.control_channel.send(data)
+  this.control_channel.send(data)
   }
 
   async openTunnel() {
-    return await this.terminal.openTunnel()
+  return await this.terminal.openTunnel()
   }
 
   async getTermConnId() {
-    return await this.terminal.getConnId()
+  return await this.terminal.getConnId()
   }
 
   _close_terminal() {
-    if (this.terminal) {
-      this.terminal.dispose()
-    }
-    this.terminal = null
-    this.clientReady = null
-    this.off('send_data', this.send_data)
-    this.off('resize', this.resize_window)
-    this.control_channel.off('data', this.control_channel_cb)
-    this.data_channel.off('data', this.data_channel_cb)
+  if (this.terminal) {
+    this.terminal.dispose()
+  }
+  this.terminal = null
+  this.clientReady = null
+  this.off('send_data', this.send_data)
+  this.off('resize', this.resize_window)
+  this.control_channel.off('data', this.control_channel_cb)
+  this.data_channel.off('data', this.data_channel_cb)
   }
 
   close() {
-    if (this.terminal) {
-      this._close_terminal()
-    }
-    // this.emit("close");
-    super.close()
+  if (this.terminal) {
+    this._close_terminal()
+  }
+  // this.emit("close");
+  super.close()
   }
 
   async duplicate() {
-    const session = new TelnetSession(this.cfg)
-    session.init()
-    return session
+  const session = new TelnetSession(this.cfg)
+  session.init()
+  return session
   }
 
   async refresh() {
-    this._close_terminal()
-    await this.init()
-    if (this.current_cols_rows) {
-      const { cols, rows } = this.current_cols_rows
-      this.resize_window(cols, rows)
-    }
+  this._close_terminal()
+  await this.init()
+  if (this.current_cols_rows) {
+    const { cols, rows } = this.current_cols_rows
+    this.resize_window(cols, rows)
+  }
   }
 }
 
 async function createTelnetSession(params: any) {
   const session = new TelnetSession(params)
   session.on('error', (err) => {
-    console.error('TelnetSession error:', err)
+  console.error('TelnetSession error:', err)
   })
   session.init()
   return session

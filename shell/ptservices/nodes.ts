@@ -13,7 +13,7 @@ const nodesInstances: any = Object.create(null)
 function getNodeSessionInstanceByUUID(sessionUUID: string): any {
   const handler = nodesInstances[sessionUUID]
   if (typeof handler !== 'number') {
-    return null
+  return null
   }
   return getObject(handler)
 }
@@ -21,7 +21,7 @@ function getNodeSessionInstanceByUUID(sessionUUID: string): any {
 function createNodeSessionInstance(sessionUUID: string, sessionConfig: any): number {
   let handler = nodesInstances[sessionUUID]
   if (typeof handler === 'number') {
-    return handler
+  return handler
   }
   const NodeClass = getNodeClassByProtocol(sessionConfig.protocal)
   const instance = new NodeClass(sessionUUID, sessionConfig.protocal, sessionConfig)
@@ -30,7 +30,7 @@ function createNodeSessionInstance(sessionUUID: string, sessionConfig: any): num
   nodesInstances[sessionUUID] = handler
 
   instance.on('dispose', () => {
-    delete nodesInstances[sessionUUID]
+  delete nodesInstances[sessionUUID]
   })
 
   return handler

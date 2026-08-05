@@ -13,22 +13,22 @@ export interface ISetting {
 
 const useSettingStore = defineStore('setting', {
   state: (): ISetting => ({
-    theme: (getProfile('xterm')?.theme as ThemeType) || 'light',
-    userLock: false,
-    configPanel: true,
-    layoutMode: 'normal'
+  theme: (getProfile('xterm')?.theme as ThemeType) || 'light',
+  userLock: false,
+  configPanel: true,
+  layoutMode: 'normal'
   }),
   actions: {
-    async changeTheme(theme: ThemeType) {
-      const defaultSettings = getProfile('xterm')
-      await updateProfile('xterm', { ...defaultSettings, theme }).then(() => {
-        this.theme = theme
-        window.document.documentElement.setAttribute('nx-theme', theme)
-      })
-    },
-    updateLayoutMode(layout: LayoutModeType) {
-      this.layoutMode = layout
-    }
+  async changeTheme(theme: ThemeType) {
+    const defaultSettings = getProfile('xterm')
+    await updateProfile('xterm', { ...defaultSettings, theme }).then(() => {
+    this.theme = theme
+    window.document.documentElement.setAttribute('nx-theme', theme)
+    })
+  },
+  updateLayoutMode(layout: LayoutModeType) {
+    this.layoutMode = layout
+  }
   }
 })
 export default useSettingStore

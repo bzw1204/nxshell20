@@ -4,16 +4,16 @@ class NxLoggerClient extends NxLogger {
   service: any = null
   handle: any = null
   constructor(handle: any) {
-    super('')
-    this.service = powertools.getService()
-    this.handle = handle
+  super('')
+  this.service = powertools.getService()
+  this.handle = handle
   }
 
   async _init() {
   }
 
   info(s?: any) {
-    this.service.callObject(this.handle, 'info', s)
+  this.service.callObject(this.handle, 'info', s)
   }
 }
 

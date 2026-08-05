@@ -5,23 +5,23 @@ class WDSession extends SessionInterface {
   fsInstance: any = null
   params: any = null
   constructor(params: any) {
-    super('WEBDAV', SESSION_TYPES.WEBDAV)
-    this.params = params
+  super('WEBDAV', SESSION_TYPES.WEBDAV)
+  this.params = params
   }
 
   async init() {
-    const cfg = this.params
-    const sftpFsInstance = await createFsInstance({
-      url: cfg.url,
-      protocol: 'webdav',
-      username: cfg.username,
-      password: cfg.password
-    })
-    this.fsInstance = sftpFsInstance
+  const cfg = this.params
+  const sftpFsInstance = await createFsInstance({
+    url: cfg.url,
+    protocol: 'webdav',
+    username: cfg.username,
+    password: cfg.password
+  })
+  this.fsInstance = sftpFsInstance
   }
 
   getFs() {
-    return this.fsInstance
+  return this.fsInstance
   }
 }
 

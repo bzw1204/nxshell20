@@ -5,39 +5,39 @@ class NxDataTransferClient extends NxDataTransfer {
   handle: any = null
   channel: any = null
   constructor(handle: any) {
-    super()
-    this.service = powertools.getService()
-    this.handle = handle
+  super()
+  this.service = powertools.getService()
+  this.handle = handle
   }
 
   async _init() {
-    this.channel = this.service.createChannel()
-    await this._bindChannel(this.channel.channelId)
+  this.channel = this.service.createChannel()
+  await this._bindChannel(this.channel.channelId)
   }
 
   async _setFrom(from: any) {
-    await this.service.callObject(this.handle, '_setFrom', from)
+  await this.service.callObject(this.handle, '_setFrom', from)
   }
 
   async _setTo(to: any) {
-    await this.service.callObject(this.handle, '_setTo', to)
+  await this.service.callObject(this.handle, '_setTo', to)
   }
 
   async _bindChannel(channelId: any) {
-    this.channel.on('data', (eventInfo: any) => {
-      const { event, args } = eventInfo
-      this.emit(event, args)
-    })
+  this.channel.on('data', (eventInfo: any) => {
+    const { event, args } = eventInfo
+    this.emit(event, args)
+  })
 
-    await this.service.callObject(this.handle, '_bindChannel', channelId)
+  await this.service.callObject(this.handle, '_bindChannel', channelId)
   }
 
   async answer(action: any, keep: any) {
-    await this.service.callObject(this.handle, 'answer', action, keep)
+  await this.service.callObject(this.handle, 'answer', action, keep)
   }
 
   async startTransferring() {
-    await this.service.callObject(this.handle, 'startTransferring')
+  await this.service.callObject(this.handle, 'startTransferring')
   }
 }
 

@@ -2,15 +2,15 @@ let isInitialize = false
 
 const _shortcutIndex = {
   ctrl: {
-    shift: {},
-    alt: {}
+  shift: {},
+  alt: {}
   },
   alt: {
-    shift: {}
+  shift: {}
   },
   // TODO: MacOS
   command: {
-    shift: {}
+  shift: {}
   },
   meta: {}
 }
@@ -21,12 +21,12 @@ function _isFuncKey(key) {
 
 function registerShortcut(keyCombination, handler) {
   if (!keyCombination || typeof handler !== 'function') {
-    return
+  return
   }
 
   const keys = keyCombination.split('+').map(keyName => keyName.trim().toLowerCase())
   if (keys.length < 2) {
-    return
+  return
   }
   // TODO: 添加MacOS支持
   if (keys[0] !== 'ctrl' || keys[0] !== 'alt' || keys[0]) {
@@ -36,7 +36,7 @@ function registerShortcut(keyCombination, handler) {
 
 function initShortcut() {
   if (isInitialize) {
-    return
+  return
   }
   window.addEventListener('keydown', (_e) => {
 
@@ -47,7 +47,7 @@ function initShortcut() {
 
 export default {
   install(Vue) {
-    initShortcut()
-    Vue.prototype.registerShortcut = registerShortcut
+  initShortcut()
+  Vue.prototype.registerShortcut = registerShortcut
   }
 }

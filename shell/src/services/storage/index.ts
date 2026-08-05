@@ -6,22 +6,22 @@ class Storage {
   storageProviders: any = {}
 
   constructor() {
-    this._localStorageProvider = new LocalFileStorage()
-    this.storageProviders[this._localStorageProvider.name] = this._localStorageProvider
+  this._localStorageProvider = new LocalFileStorage()
+  this.storageProviders[this._localStorageProvider.name] = this._localStorageProvider
   }
 
   get localStorage() {
-    return this._localStorageProvider
+  return this._localStorageProvider
   }
 
   get providerList() {
-    return Object.keys(this.storageProviders).map(key => this.storageProviders[key])
+  return Object.keys(this.storageProviders).map(key => this.storageProviders[key])
   }
 
   async initialize() {
-    // TODO: add code here
-    // 读取远程存储的配置
-    // 初始化远程配置
+  // TODO: add code here
+  // 读取远程存储的配置
+  // 初始化远程配置
   }
 
   /**
@@ -29,7 +29,7 @@ class Storage {
    * @param {string} name 同步的数据名称
    */
   async syncToRemote(_name: string) {
-    // TODO:
+  // TODO:
   }
 
   /**
@@ -37,40 +37,40 @@ class Storage {
    * @param {string} name 同步的数据名称
    */
   async syncToLocal(_name: string) {
-    // TODO:
+  // TODO:
   }
 
   async setConfigPath(path: string) {
-    return await this.localStorage.setConfigPath(path)
+  return await this.localStorage.setConfigPath(path)
   }
 
   async save(name: string, object: any, sync = false) {
-    const ls = this.localStorage
-    await ls.save(name, object)
-    if (sync) {
-      await this.syncToRemote(name)
-    }
+  const ls = this.localStorage
+  await ls.save(name, object)
+  if (sync) {
+    await this.syncToRemote(name)
+  }
   }
 
   async read(name: string) {
-    return await this.localStorage.read(name)
+  return await this.localStorage.read(name)
   }
 
   async saveSoftConfig(object: any, _sync = false) {
-    const ls = this.localStorage
-    await ls.saveSoftConfig(object)
+  const ls = this.localStorage
+  await ls.saveSoftConfig(object)
   }
 
   async readSoftConfig() {
-    return await this.localStorage.readSoftConfig()
+  return await this.localStorage.readSoftConfig()
   }
 
   async export(src: string, dst: string) {
-    return await this.localStorage.export(src, dst)
+  return await this.localStorage.export(src, dst)
   }
 
   async import(src: string, dst: string) {
-    return await this.localStorage.import(src, dst)
+  return await this.localStorage.import(src, dst)
   }
 }
 

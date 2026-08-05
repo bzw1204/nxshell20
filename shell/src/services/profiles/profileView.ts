@@ -5,8 +5,8 @@ export interface IProfileViewSectionItem {
   defaultValue: string | number | object
   type: 'text' | 'password' | 'number' | 'file' | 'select'
   options?: {
-    label: string
-    value: string | number
+  label: string
+  value: string | number
   }
   component?: object
 }

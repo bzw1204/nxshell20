@@ -13,7 +13,7 @@ const allServices: { [key: string]: any } = {}
 function createIPCSend(serviceName?: string) {
   const ipcChannel = serviceName ? `ptIPC:${serviceName}` : 'ptIPC'
   return function(data: any) {
-    ipcRenderer.send(ipcChannel, data)
+  ipcRenderer.send(ipcChannel, data)
   }
 }
 
@@ -30,16 +30,16 @@ function createChannel(serviceName?: string): ChannelClient {
 function createIPCHandler(serviceName: string, serviceInstance: any) {
   let channelName = 'ptIPC'
   if (serviceName) {
-    channelName += `:${serviceName}`
+  channelName += `:${serviceName}`
   }
 
   ipcRenderer.removeAllListeners(channelName)
   const handler = (e: any, ...args: any[]) => {
-    dispatch(args[0], () => {}, (rpcRetResponse: any) => {
-      serviceInstance.rpcClient.dispatchResult(rpcRetResponse)
-    }, (channelData: any) => {
-      serviceInstance.channelClient.dispatchChannelData(channelData)
-    })
+  dispatch(args[0], () => {}, (rpcRetResponse: any) => {
+    serviceInstance.rpcClient.dispatchResult(rpcRetResponse)
+  }, (channelData: any) => {
+    serviceInstance.channelClient.dispatchChannelData(channelData)
+  })
   }
   serviceInstance._ipcHandler = handler
   ipcRenderer.on(channelName, handler)
@@ -51,10 +51,10 @@ class PowerToolsService {
   _ipcHandler: any = null
 
   constructor(serviceName: string) {
-    this.rpcClient = createRPC(serviceName)
-    this.channelClient = createChannel(serviceName)
+  this.rpcClient = createRPC(serviceName)
+  this.channelClient = createChannel(serviceName)
 
-    createIPCHandler(serviceName, this)
+  createIPCHandler(serviceName, this)
   }
 }
 
@@ -63,17 +63,17 @@ function createService(serviceName?: string) {
   let serviceInstance = new PowerToolsService(serviceName)
 
   let instProxy = new Proxy(serviceInstance, {
-    get(target: any, prop: string, receiver: any) {
-      if (prop === 'createChannel') {
-        return function() {
-          return serviceInstance.channelClient.createChannel()
-        }
-      }
-
-      return async function(...args: any[]) {
-        return await serviceInstance.rpcClient.doCall(prop, ...args)
-      }
+  get(target: any, prop: string, receiver: any) {
+    if (prop === 'createChannel') {
+    return function() {
+      return serviceInstance.channelClient.createChannel()
     }
+    }
+
+    return async function(...args: any[]) {
+    return await serviceInstance.rpcClient.doCall(prop, ...args)
+    }
+  }
   })
 
   allServices[serviceName] = instProxy
@@ -89,227 +89,227 @@ async function start_capture() {
   let sources = await desktopCapturer.getSources({ types: ['screen'] as any })
   let source: any = sources.find((e: any) => e.name === 'Screen')
   if (!source) {
-    source = sources.find((e: any) => e.name === 'Entire Screen')
+  source = sources.find((e: any) => e.name === 'Entire Screen')
   }
   if (!source && sources.length !== 0) {
-    source = sources[0]
+  source = sources[0]
   }
   if (!source) {
-    throw new Error('No screen found')
+  throw new Error('No screen found')
   }
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: {
-        mandatory: {
-          chromeMediaSource: 'desktop',
-          chromeMediaSourceId: source.id
-        }
-      } as any
-    })
-    const options = { mimeType: 'video/webm; codecs=vp9' }
-    mediaRecorder = new MediaRecorder(stream, options)
-    mediaRecorder.ondataavailable = (e: BlobEvent) => {
-      recordedChunks.push(e.data)
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: {
+    mandatory: {
+      chromeMediaSource: 'desktop',
+      chromeMediaSourceId: source.id
     }
-    mediaRecorder.start()
+    } as any
+  })
+  const options = { mimeType: 'video/webm; codecs=vp9' }
+  mediaRecorder = new MediaRecorder(stream, options)
+  mediaRecorder.ondataavailable = (e: BlobEvent) => {
+    recordedChunks.push(e.data)
+  }
+  mediaRecorder.start()
   } catch(err) {
-    console.log('navigator get user media error ', err)
+  console.log('navigator get user media error ', err)
   }
 }
 
 async function stop_capture(): Promise<Buffer | null> {
   let buffer: Buffer | null = null
   return new Promise((resolve, reject) => {
-    if (mediaRecorder) {
-      mediaRecorder.onstop = async() => {
-        const blob = new Blob(recordedChunks, {
-          type: 'video/webm; codecs=vp9'
-        })
+  if (mediaRecorder) {
+    mediaRecorder.onstop = async() => {
+    const blob = new Blob(recordedChunks, {
+      type: 'video/webm; codecs=vp9'
+    })
 
-        buffer = Buffer.from(await blob.arrayBuffer())
-        mediaRecorder = null
-        recordedChunks = []
-        stream!.getTracks().forEach((track: MediaStreamTrack) => {
-          track.stop()
-        })
-        resolve(buffer)
-      }
-      mediaRecorder.stop()
-    } else {
-      mediaRecorder = null
-      recordedChunks = []
-      resolve(buffer)
+    buffer = Buffer.from(await blob.arrayBuffer())
+    mediaRecorder = null
+    recordedChunks = []
+    stream!.getTracks().forEach((track: MediaStreamTrack) => {
+      track.stop()
+    })
+    resolve(buffer)
     }
+    mediaRecorder.stop()
+  } else {
+    mediaRecorder = null
+    recordedChunks = []
+    resolve(buffer)
+  }
   })
 }
 
 const powertools = {
   getService(serviceName?: string) {
-    let serviceInstance = allServices[serviceName || '']
-    if (!serviceInstance) {
-      serviceInstance = createService(serviceName)
-    }
+  let serviceInstance = allServices[serviceName || '']
+  if (!serviceInstance) {
+    serviceInstance = createService(serviceName)
+  }
 
-    return serviceInstance
+  return serviceInstance
   },
 
   minimizeWindow() {
-    ipcRenderer.send('pt:window-minimize')
+  ipcRenderer.send('pt:window-minimize')
   },
 
   maximizeWindow() {
-    ipcRenderer.send('pt:window-maximize')
+  ipcRenderer.send('pt:window-maximize')
   },
 
   unmaximizeWindow() {
-    ipcRenderer.send('pt:window-unmaximize')
+  ipcRenderer.send('pt:window-unmaximize')
   },
 
   closeWindow() {
-    ipcRenderer.send('pt:window-close')
+  ipcRenderer.send('pt:window-close')
   },
 
   isWindowMaximized() {
-    return ipcRenderer.sendSync('pt:window-is-maximized')
+  return ipcRenderer.sendSync('pt:window-is-maximized')
   },
 
   onWindowEvent(event: string, callback: () => void) {
-    ipcRenderer.on('pt:window-event', (e: any, ev: string) => {
-      if (ev === event) {
-        callback()
-      }
-    })
+  ipcRenderer.on('pt:window-event', (e: any, ev: string) => {
+    if (ev === event) {
+    callback()
+    }
+  })
   },
 
   clipboardReadText() {
-    return clipboard.readText()
+  return clipboard.readText()
   },
 
   clipboardWriteText(s: string) {
-    return clipboard.writeText(s)
+  return clipboard.writeText(s)
   },
 
   openExterUrl(url: string) {
-    return shell.openExternal(url)
+  return shell.openExternal(url)
   },
 
   openDialog(url: string, options?: any) {
-    function optionsStringify() {
-      if (!options) {
-        return ''
-      }
-
-      return Object.keys(options).map((key) => {
-        return `${key}=${options[key]}`
-      }).join(',')
+  function optionsStringify() {
+    if (!options) {
+    return ''
     }
-    return window.open(url, 'modal', optionsStringify())
+
+    return Object.keys(options).map((key) => {
+    return `${key}=${options[key]}`
+    }).join(',')
+  }
+  return window.open(url, 'modal', optionsStringify())
   },
 
   getAppDataDirty() {
-    return ipcRenderer.sendSync('pt:get-path-sync', 'appData')
+  return ipcRenderer.sendSync('pt:get-path-sync', 'appData')
   },
 
   getAppHomeDirty() {
-    return ipcRenderer.sendSync('pt:get-path-sync', 'home')
+  return ipcRenderer.sendSync('pt:get-path-sync', 'home')
   },
 
   getLogDirty() {
-    return ipcRenderer.sendSync('pt:get-path-sync', 'logs')
+  return ipcRenderer.sendSync('pt:get-path-sync', 'logs')
   },
 
   getAppPath() {
-    return ipcRenderer.sendSync('pt:get-app-path-sync')
+  return ipcRenderer.sendSync('pt:get-app-path-sync')
   },
 
   openPath(url: string) {
-    return shell.openPath(url)
+  return shell.openPath(url)
   },
 
   showItemInFolder(url: string) {
-    return shell.showItemInFolder(url)
+  return shell.showItemInFolder(url)
   },
 
   getVersion() {
-    return version
+  return version
   },
 
   getPortable() {
-    return portable
+  return portable
   },
 
   getWebLink() {
-    return weblink
+  return weblink
   },
 
   createHsIPC(unix_file: string) {
-    return createConnect(unix_file)
+  return createConnect(unix_file)
   },
 
   captureStart() {
-    return start_capture()
+  return start_capture()
   },
 
   captureStop() {
-    return stop_capture()
+  return stop_capture()
   },
 
   getostype() {
-    return os.type()
+  return os.type()
   },
 
   getPathForFile(file: File) {
-    try {
-      return webUtils.getPathForFile(file)
-    } catch {
-      return (file as any).path || ''
-    }
+  try {
+    return webUtils.getPathForFile(file)
+  } catch {
+    return (file as any).path || ''
+  }
   },
 
   getTempPath() {
-    return ipcRenderer.sendSync('pt:get-temp-path-sync')
+  return ipcRenderer.sendSync('pt:get-temp-path-sync')
   },
 
   watchFile(watchId: string, filePath: string, callback: (watchId: string) => void) {
-    ipcRenderer.send('pt:watch-file', watchId, filePath)
-    const handler = (_e: any, changedWatchId: string) => {
-      if (changedWatchId === watchId) {
-        callback(changedWatchId)
-      }
+  ipcRenderer.send('pt:watch-file', watchId, filePath)
+  const handler = (_e: any, changedWatchId: string) => {
+    if (changedWatchId === watchId) {
+    callback(changedWatchId)
     }
-    ipcRenderer.on('pt:file-changed', handler);
-    (this as any)._watchFileHandlers = (this as any)._watchFileHandlers || {};
-    (this as any)._watchFileHandlers[watchId] = handler
+  }
+  ipcRenderer.on('pt:file-changed', handler);
+  (this as any)._watchFileHandlers = (this as any)._watchFileHandlers || {};
+  (this as any)._watchFileHandlers[watchId] = handler
   },
 
   stopWatchFile(watchId: string) {
-    ipcRenderer.send('pt:stop-watch-file', watchId)
-    const handlers = (this as any)._watchFileHandlers
-    if (handlers && handlers[watchId]) {
-      ipcRenderer.removeListener('pt:file-changed', handlers[watchId])
-      delete handlers[watchId]
-    }
+  ipcRenderer.send('pt:stop-watch-file', watchId)
+  const handlers = (this as any)._watchFileHandlers
+  if (handlers && handlers[watchId]) {
+    ipcRenderer.removeListener('pt:file-changed', handlers[watchId])
+    delete handlers[watchId]
+  }
   },
 
   generateSshKey(opts: { type: string, name: string, passphrase?: string, bits?: number }): Promise<any> {
-    return ipcRenderer.invoke('pt:ssh-generate-key', opts)
+  return ipcRenderer.invoke('pt:ssh-generate-key', opts)
   },
 
   listSshKeys(): Promise<any[]> {
-    return ipcRenderer.invoke('pt:ssh-list-keys')
+  return ipcRenderer.invoke('pt:ssh-list-keys')
   },
 
   deleteSshKey(keyName: string): Promise<boolean> {
-    return ipcRenderer.invoke('pt:ssh-delete-key', keyName)
+  return ipcRenderer.invoke('pt:ssh-delete-key', keyName)
   },
 
   readSshPublicKey(keyName: string): Promise<string> {
-    return ipcRenderer.invoke('pt:ssh-read-public-key', keyName)
+  return ipcRenderer.invoke('pt:ssh-read-public-key', keyName)
   },
 
   readSshPrivateKey(keyName: string): Promise<string> {
-    return ipcRenderer.invoke('pt:ssh-read-private-key', keyName)
+  return ipcRenderer.invoke('pt:ssh-read-private-key', keyName)
   }
 }
 

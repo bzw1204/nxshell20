@@ -9,15 +9,15 @@ let currentElement = null
 
 function addDragElement(id, el, handlers) {
   registerDragElement[id] = {
-    el,
-    handlers,
-    mouseInfo: {
-      drag: false,
-      x: 0,
-      y: 0,
-      oldX: 0,
-      oldY: 0
-    }
+  el,
+  handlers,
+  mouseInfo: {
+    drag: false,
+    x: 0,
+    y: 0,
+    oldX: 0,
+    oldY: 0
+  }
   }
 }
 
@@ -31,15 +31,15 @@ function getDragElement(id) {
 
 function getEventInfo(el) {
   if (!el.dataset) {
-    return
+  return
   }
   const dragId = el.dataset.dragId
   if (!dragId) {
-    return null
+  return null
   }
   const dragEleInfo = getDragElement(dragId)
   if (!dragEleInfo) {
-    return null
+  return null
   }
   return dragEleInfo
 }
@@ -47,96 +47,96 @@ function getEventInfo(el) {
 function traceback(evt, cb) {
   let el = currentElement || evt.target
   while (el) {
-    const info = getEventInfo(el)
-    if (info) {
-      const ret = cb(info)
-      if (ret) {
-        break
-      }
+  const info = getEventInfo(el)
+  if (info) {
+    const ret = cb(info)
+    if (ret) {
+    break
     }
-    el = el.parentNode
+  }
+  el = el.parentNode
   }
 }
 
 document.addEventListener('mousedown', (evt) => {
   if (evt.button !== 0) {
-    return
+  return
   }
   currentElement ??= evt.target
 
   traceback(evt, (evtInfo) => {
-    const handlers = evtInfo.handlers
-    const mouseInfo = evtInfo.mouseInfo
+  const handlers = evtInfo.handlers
+  const mouseInfo = evtInfo.mouseInfo
 
-    mouseInfo.drag = true
+  mouseInfo.drag = true
 
-    mouseInfo.x = evt.clientX
-    mouseInfo.y = evt.clientY
-    mouseInfo.oldX = evt.clientX
-    mouseInfo.oldY = evt.clientY
-    if (handlers.dragStart) {
-      return handlers.dragStart({ x: mouseInfo.x, y: mouseInfo.y })
-    }
+  mouseInfo.x = evt.clientX
+  mouseInfo.y = evt.clientY
+  mouseInfo.oldX = evt.clientX
+  mouseInfo.oldY = evt.clientY
+  if (handlers.dragStart) {
+    return handlers.dragStart({ x: mouseInfo.x, y: mouseInfo.y })
+  }
   })
 })
 
 document.addEventListener('mousemove', (evt) => {
   traceback(evt, (evtInfo) => {
-    const handlers = evtInfo.handlers
-    const mouseInfo = evtInfo.mouseInfo
+  const handlers = evtInfo.handlers
+  const mouseInfo = evtInfo.mouseInfo
 
-    if (!mouseInfo.drag) {
-      return
-    }
+  if (!mouseInfo.drag) {
+    return
+  }
 
-    mouseInfo.x = evt.clientX
-    mouseInfo.y = evt.clientY
-    const movementX = mouseInfo.x - mouseInfo.oldX
-    const movementY = mouseInfo.y - mouseInfo.oldY
-    mouseInfo.oldX = evt.clientX
-    mouseInfo.oldY = evt.clientY
-    if (handlers.dragMove) {
-      return handlers.dragMove({ x: mouseInfo.x, y: mouseInfo.y, movementX, movementY })
-    }
+  mouseInfo.x = evt.clientX
+  mouseInfo.y = evt.clientY
+  const movementX = mouseInfo.x - mouseInfo.oldX
+  const movementY = mouseInfo.y - mouseInfo.oldY
+  mouseInfo.oldX = evt.clientX
+  mouseInfo.oldY = evt.clientY
+  if (handlers.dragMove) {
+    return handlers.dragMove({ x: mouseInfo.x, y: mouseInfo.y, movementX, movementY })
+  }
   })
 })
 
 document.addEventListener('mouseup', (evt) => {
   const curInfo = getEventInfo(currentElement || evt.target)
   if (curInfo) {
-    if (curInfo.handlers.dragEnd) {
-      curInfo.handlers.dragEnd({ x: evt.clientX, y: evt.clientY })
-    }
-    curInfo.mouseInfo.drag = false
+  if (curInfo.handlers.dragEnd) {
+    curInfo.handlers.dragEnd({ x: evt.clientX, y: evt.clientY })
+  }
+  curInfo.mouseInfo.drag = false
   }
   currentElement = null
   traceback(evt, (evtInfo) => {
-    const handlers = evtInfo.handlers
-    const mouseInfo = evtInfo.mouseInfo
+  const handlers = evtInfo.handlers
+  const mouseInfo = evtInfo.mouseInfo
 
-    mouseInfo.drag = false
+  mouseInfo.drag = false
 
-    if (handlers.dragEnd) {
-      return handlers.dragEnd({ x: evt.clientX, y: evt.clientY })
-    }
+  if (handlers.dragEnd) {
+    return handlers.dragEnd({ x: evt.clientX, y: evt.clientY })
+  }
   })
 })
 
 const mouseDirective = {
   mounted(el, binding) {
-    const dragId = getMouseDragId()
-    addDragElement(dragId, el, binding.value)
-    el.dataset.dragId = dragId
+  const dragId = getMouseDragId()
+  addDragElement(dragId, el, binding.value)
+  el.dataset.dragId = dragId
   },
 
   unmounted(el) {
-    const dragId = el.dataset.dragId
-    removeDragElement(dragId)
+  const dragId = el.dataset.dragId
+  removeDragElement(dragId)
   }
 }
 
 export default {
   install(app) {
-    app.directive('mouse-drag', mouseDirective)
+  app.directive('mouse-drag', mouseDirective)
   }
 }

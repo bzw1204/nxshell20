@@ -7,11 +7,11 @@ export async function createFsInstance(sessionCfg: any) {
   const instId = await service.createFsInstance(sessionCfg)
   let newFS: any = null
   if (sessionCfg.protocol === 'ftp') {
-    newFS = new FTPFileSystem(instId)
+  newFS = new FTPFileSystem(instId)
   } else if (sessionCfg.protocol === 'webdav') {
-    newFS = new WDFileSystem(instId)
+  newFS = new WDFileSystem(instId)
   } else {
-    newFS = new SFTPFileSystem(instId)
+  newFS = new SFTPFileSystem(instId)
   }
   await newFS.init()
   return newFS

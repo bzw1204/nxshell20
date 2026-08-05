@@ -7,8 +7,8 @@ export interface IUser {
 
 export const useUserStore = defineStore('user', {
   state: (): IUser => ({
-    avatar: '',
-    userName: ''
+  avatar: '',
+  userName: ''
   }),
   getters: {},
   actions: {}

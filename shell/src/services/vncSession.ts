@@ -4,8 +4,8 @@ class VNCSession extends SessionInterface {
   fsInstance: any = null
   cfg: any = null
   constructor(params: any) {
-    super(params.name, SESSION_TYPES.VNC)
-    this.cfg = params
+  super(params.name, SESSION_TYPES.VNC)
+  this.cfg = params
   }
 
   async init() {

@@ -9,20 +9,20 @@ const STORAGE_ITEM = '__PT_LOCAL_STORAGE__'
 
 class LocalWebStorage extends StorageProviderInterface {
   constructor() {
-    super('PtLocalWebStorage')
+  super('PtLocalWebStorage')
   }
 
   async save(name: string, object: any) {
-    localStorage.setItem(STORAGE_ITEM + name, JSON.stringify(object))
+  localStorage.setItem(STORAGE_ITEM + name, JSON.stringify(object))
   }
 
   async read(name: string) {
-    const rawVal = localStorage.getItem(STORAGE_ITEM + name)
-    if (!rawVal) {
-      return null
-    }
+  const rawVal = localStorage.getItem(STORAGE_ITEM + name)
+  if (!rawVal) {
+    return null
+  }
 
-    return JSON.parse(rawVal)
+  return JSON.parse(rawVal)
   }
 }
 

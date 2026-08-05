@@ -9,21 +9,21 @@ import VncModal from './vnc/index.vue'
 export function shellModalInstance(shellType) {
   initSystemFontList()
   switch (shellType) {
-    case 'ssh':
-      return SshModal
-    case 'ftp':
-      return FtpModal
-    case 'telnet':
-      return TelnetModal
-    case 'serialport':
-    case 'serial':
-      return SerialModal
-    case 'vnc':
-      return VncModal
-    case 'localShell':
-    case 'localshell':
-      return LocalShellModal
-    default:
-      return SshModal
+  case 'ssh':
+    return SshModal
+  case 'ftp':
+    return FtpModal
+  case 'telnet':
+    return TelnetModal
+  case 'serialport':
+  case 'serial':
+    return SerialModal
+  case 'vnc':
+    return VncModal
+  case 'localShell':
+  case 'localshell':
+    return LocalShellModal
+  default:
+    return SshModal
   }
 }

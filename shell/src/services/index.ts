@@ -16,18 +16,18 @@ import './globalSettingSession'
 
 export default {
   install(app: any) {
-    app.config.globalProperties.$sessionManager = sessionManager
+  app.config.globalProperties.$sessionManager = sessionManager
   },
 
   async initService() {
-    /** 初始化Session数据 */
-    await loadGlobalProfile()
-    const configs = getProfile('xterm')
-    if (configs && configs.nxconfig) {
-      await sessionManager.setConfigPath(String(configs.nxconfig))
-      // load again from new path
-      await reloadGlobalProfile()
-    }
-    await sessionManager.loadSessionConfigs()
+  /** 初始化Session数据 */
+  await loadGlobalProfile()
+  const configs = getProfile('xterm')
+  if (configs && configs.nxconfig) {
+    await sessionManager.setConfigPath(String(configs.nxconfig))
+    // load again from new path
+    await reloadGlobalProfile()
+  }
+  await sessionManager.loadSessionConfigs()
   }
 }

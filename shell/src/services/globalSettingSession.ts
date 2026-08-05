@@ -2,7 +2,7 @@ import { registerSessionFactory, SESSION_TYPES, SessionInterface } from './sessi
 
 class GlobalSettingSession extends SessionInterface {
   constructor() {
-    super('GlobalSetting', SESSION_TYPES.GLOBALSETTING)
+  super('GlobalSetting', SESSION_TYPES.GLOBALSETTING)
   }
 }
 

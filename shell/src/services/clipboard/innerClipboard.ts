@@ -5,12 +5,12 @@
 
 const clipboardStore = {
   text: {
-    value: '',
-    action: ''
+  value: '',
+  action: ''
   },
   object: {
-    value: null,
-    action: ''
+  value: null,
+  action: ''
   }
 }
 

@@ -40,14 +40,14 @@ export function getSystemIcon(system: string) {
 
 export function getIcon(name: string, type: 'file' | 'folder' | 'link' | undefined) {
   switch (type) {
-    case 'file':
-      return getFileIcon(name)
-    case 'folder':
-      return getFolderIcon(name)
-    case 'link':
-      return ['bin', 'sbin', 'lib', 'lib64'].includes(name) ? 'folder-link' : 'file-link'
-    default:
-      return 'unknown'
+  case 'file':
+    return getFileIcon(name)
+  case 'folder':
+    return getFolderIcon(name)
+  case 'link':
+    return ['bin', 'sbin', 'lib', 'lib64'].includes(name) ? 'folder-link' : 'file-link'
+  default:
+    return 'unknown'
   }
 }
 

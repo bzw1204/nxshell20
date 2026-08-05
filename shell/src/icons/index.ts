@@ -6,6 +6,6 @@ requireAll(req)
 
 export default {
   install(app: any) {
-    app.component(NIcon.name, NIcon)
+  app.component(NIcon.name, NIcon)
   }
 }

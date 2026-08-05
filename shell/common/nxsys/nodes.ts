@@ -10,57 +10,57 @@ class NxNode extends EventEmitter {
   config: any = null
 
   constructor(uuid: string, connProtocol: string, config: any) {
-    super()
-    this.uuid = uuid
-    const protocol = connProtocol.toUpperCase()
-    if (!(protocol in PROTOCOL_CAPS_MAP)) {
-      throw new Error(`unsupported protocol type: ${connProtocol}`)
-    }
-    this.protocol = protocol
-    this.caps = PROTOCOL_CAPS_MAP[protocol]
-    this.config = config
+  super()
+  this.uuid = uuid
+  const protocol = connProtocol.toUpperCase()
+  if (!(protocol in PROTOCOL_CAPS_MAP)) {
+    throw new Error(`unsupported protocol type: ${connProtocol}`)
+  }
+  this.protocol = protocol
+  this.caps = PROTOCOL_CAPS_MAP[protocol]
+  this.config = config
   }
 
   async init() {
-    throw new Error('Unimplemented!')
+  throw new Error('Unimplemented!')
   }
 
   updateConfig(newConfig: any) {
-    this.config = newConfig
+  this.config = newConfig
   }
 
   hasTerminal() {
-    return (this.caps & NODES_CAPS.TERMINAL) !== 0
+  return (this.caps & NODES_CAPS.TERMINAL) !== 0
   }
 
   hasGUI() {
-    return (this.caps & NODES_CAPS.GUI) !== 0
+  return (this.caps & NODES_CAPS.GUI) !== 0
   }
 
   hasFS() {
-    return (this.caps & NODES_CAPS.FS) !== 0
+  return (this.caps & NODES_CAPS.FS) !== 0
   }
 
   hasNet() {
-    return (this.caps & NODES_CAPS.NET) !== 0
+  return (this.caps & NODES_CAPS.NET) !== 0
   }
 
   hasUser() {
-    return (this.caps & NODES_CAPS.USERS) !== 0
+  return (this.caps & NODES_CAPS.USERS) !== 0
   }
 
   getPrimaryCap() {
-    if (this.hasTerminal()) {
-      return NODES_CAPS.TERMINAL
-    } else if (this.hasGUI()) {
-      return NODES_CAPS.GUI
-    } else if (this.hasFS()) {
-      return NODES_CAPS.FS
-    } else if (this.hasNet()) {
-      return NODES_CAPS.NET
-    } else if (this.hasUser()) {
-      return NODES_CAPS.USERS
-    }
+  if (this.hasTerminal()) {
+    return NODES_CAPS.TERMINAL
+  } else if (this.hasGUI()) {
+    return NODES_CAPS.GUI
+  } else if (this.hasFS()) {
+    return NODES_CAPS.FS
+  } else if (this.hasNet()) {
+    return NODES_CAPS.NET
+  } else if (this.hasUser()) {
+    return NODES_CAPS.USERS
+  }
   }
 
   async getTerminalInstance(reuseConnId: number = -1) {}
@@ -70,7 +70,7 @@ class NxNode extends EventEmitter {
   async getUserInstance(reuseConnId: number = -1) {}
 
   getPathLib() {
-    return path
+  return path
   }
 
   dispose() {}

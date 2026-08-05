@@ -8,32 +8,32 @@ import { solarizedLight } from 'cm6-theme-solarized-light'
 
 const themes = [
   {
-    extension: basicLight,
-    name: 'Basic Light'
+  extension: basicLight,
+  name: 'Basic Light'
   },
   {
-    extension: basicDark,
-    name: 'Basic Dark'
+  extension: basicDark,
+  name: 'Basic Dark'
   },
   {
-    extension: solarizedLight,
-    name: 'Solarized Light'
+  extension: solarizedLight,
+  name: 'Solarized Light'
   },
   {
-    extension: solarizedDark,
-    name: 'Solarized Dark'
+  extension: solarizedDark,
+  name: 'Solarized Dark'
   },
   {
-    extension: nord,
-    name: 'Nord'
+  extension: nord,
+  name: 'Nord'
   },
   {
-    extension: gruvboxLight,
-    name: 'Gruvbox Light'
+  extension: gruvboxLight,
+  name: 'Gruvbox Light'
   },
   {
-    extension: gruvboxDark,
-    name: 'Gruvbox Dark'
+  extension: gruvboxDark,
+  name: 'Gruvbox Dark'
   }
 ]
 

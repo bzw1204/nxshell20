@@ -14,24 +14,24 @@ function createObjectHandle(object: any): number {
 function getObject(handleId: number): any {
   const obj = objectsRegistry[handleId]
   if (!obj) {
-    throw new Error('invalid handle id')
+  throw new Error('invalid handle id')
   }
   return obj
 }
 
 async function closeObject(handleId: number): Promise<any> {
   try {
-    let ret = callObject(handleId, 'dispose')
-    if (utils.isPromise(ret)) {
-      ret = await ret
-    }
-    return ret
+  let ret = callObject(handleId, 'dispose')
+  if (utils.isPromise(ret)) {
+    ret = await ret
+  }
+  return ret
   } catch(err) {
-    (console as any).err(err)
+  (console as any).err(err)
   } finally {
-    if (objectsRegistry[handleId]) {
-      delete objectsRegistry[handleId]
-    }
+  if (objectsRegistry[handleId]) {
+    delete objectsRegistry[handleId]
+  }
   }
 }
 

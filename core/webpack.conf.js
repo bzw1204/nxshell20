@@ -2,15 +2,15 @@ const path = require('node:path')
 
 const tsModule = {
   rules: [
-    {
-      test: /\.ts$/,
-      use: {
-        loader: 'ts-loader',
-        options: {
-          transpileOnly: true,
-        },
-      },
+  {
+    test: /\.ts$/,
+    use: {
+    loader: 'ts-loader',
+    options: {
+      transpileOnly: true,
     },
+    },
+  },
   ],
 }
 
@@ -22,17 +22,17 @@ const main = {
   mode: 'production',
   target: 'electron-main',
   entry: {
-    index: './index.ts',
+  index: './index.ts',
   },
   output: {
-    filename: '[name].js',
-    path: path.resolve(__dirname, 'dist'),
+  filename: '[name].js',
+  path: path.resolve(__dirname, 'dist'),
   },
   module: tsModule,
   resolve,
   optimization: {
-    minimize: true,
-    nodeEnv: false,
+  minimize: true,
+  nodeEnv: false,
   },
 }
 
@@ -40,17 +40,17 @@ const loader = {
   mode: 'production',
   target: 'electron-main',
   entry: {
-    AppLoader: './src/core/AppLoader.ts',
+  AppLoader: './src/core/AppLoader.ts',
   },
   output: {
-    filename: '[name].js',
-    path: path.resolve(__dirname, 'dist'),
+  filename: '[name].js',
+  path: path.resolve(__dirname, 'dist'),
   },
   module: tsModule,
   resolve,
   optimization: {
-    minimize: true,
-    nodeEnv: false,
+  minimize: true,
+  nodeEnv: false,
   },
 }
 
@@ -58,17 +58,17 @@ const preload = {
   mode: 'production',
   target: 'electron-preload',
   entry: {
-    AppClient: './src/core/AppClient.ts',
+  AppClient: './src/core/AppClient.ts',
   },
   output: {
-    filename: '[name].js',
-    path: path.resolve(__dirname, 'dist'),
+  filename: '[name].js',
+  path: path.resolve(__dirname, 'dist'),
   },
   module: tsModule,
   resolve,
   optimization: {
-    minimize: true,
-    nodeEnv: false,
+  minimize: true,
+  nodeEnv: false,
   },
 }
 

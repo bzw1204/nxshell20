@@ -19,7 +19,7 @@ powertools.createHsIPCServer()
 
 export default {
   add(v1: number, v2: number): number {
-    return v1 + v2
+  return v1 + v2
   },
   callObject,
   closeObject,
@@ -32,6 +32,6 @@ export default {
   getSystemFonts,
   createStandaloneSFTP,
   getHsIPCHandle: () => {
-    return powertools.getHsIPCConnectFile()
+  return powertools.getHsIPCConnectFile()
   }
 }

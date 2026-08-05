@@ -7,37 +7,37 @@ class NxNodeClient extends NxNode {
   service: any = null
   handler: any = null
   constructor(handler: any, sessionUUID: any, connProtocol: any, sessionConfig: any) {
-    super(sessionUUID, connProtocol, sessionConfig)
-    this.service = powertools.getService()
-    this.handler = handler
+  super(sessionUUID, connProtocol, sessionConfig)
+  this.service = powertools.getService()
+  this.handler = handler
   }
 
   async init() {
-    await this.service.callObject(this.handler, 'init')
+  await this.service.callObject(this.handler, 'init')
   }
 
   async updateConfig(newConfig: any) {
-    await this.service.callObject(this.handler, 'updateConfig', newConfig)
+  await this.service.callObject(this.handler, 'updateConfig', newConfig)
   }
 
   async getTerminalInstance(reuseConnId: any = -1, control_ch?: any): Promise<any> {
-    const termHandler = await this.service.callObject(this.handler, 'getTerminalInstance', reuseConnId, control_ch)
-    return new NxTerminalClient(termHandler)
+  const termHandler = await this.service.callObject(this.handler, 'getTerminalInstance', reuseConnId, control_ch)
+  return new NxTerminalClient(termHandler)
   }
 
   async getFSInstance(reuseConnId: any = -1, control_ch?: any): Promise<any> {
-    const fsHandler = await this.service.callObject(this.handler, 'getFSInstance', reuseConnId, control_ch)
-    let fsIns = null
-    switch (this.protocol) {
-      case 'FTP':
-        fsIns = new FTPFileSystem(fsHandler)
-        break
-      case 'SFTP':
-      default:
-        fsIns = new SFTPFileSystem(fsHandler)
-        break
-    }
-    return fsIns
+  const fsHandler = await this.service.callObject(this.handler, 'getFSInstance', reuseConnId, control_ch)
+  let fsIns = null
+  switch (this.protocol) {
+    case 'FTP':
+    fsIns = new FTPFileSystem(fsHandler)
+    break
+    case 'SFTP':
+    default:
+    fsIns = new SFTPFileSystem(fsHandler)
+    break
+  }
+  return fsIns
   }
 
   async getNetInstance(_reuseConnId: any = -1) {}
@@ -45,7 +45,7 @@ class NxNodeClient extends NxNode {
   async getUserInstance(_reuseConnId: any = -1) {}
 
   dispose() {
-    this.service.callObject(this.handler, 'dispose')
+  this.service.callObject(this.handler, 'dispose')
   }
 }
 
@@ -54,7 +54,7 @@ const nodeClientsSessions = Object.create(null)
 
 function createNodeClient(handler: any, sessionUUID: any, protocal: any, sessionConfig: any) {
   if (handler in nodeClients) {
-    return nodeClients[handler]
+  return nodeClients[handler]
   }
 
   const node = new NxNodeClient(handler, sessionUUID, protocal, sessionConfig)
@@ -83,7 +83,7 @@ export async function getNodeSessionInstanceByUUID(sessionUUID: any) {
   const client = nodeClientsSessions[sessionUUID]
 
   if (!client) {
-    throw new Error('no instance')
+  throw new Error('no instance')
   }
 
   return client

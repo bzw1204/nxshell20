@@ -26,126 +26,126 @@ export class SessionConfig {
   subSessions: SessionConfig[]
 
   constructor(name: string, type: SessionConfigNodeType = 'node', configParam: ShellConfig | null, description: string = '', uuid: string = '') {
-    this._id = sessConfigIdGenerator.getNext()
-    this.type = type
-    this.name = name
-    this.config = configParam
-    this.description = description
-    this.uuid = uuid || uuidv4()
+  this._id = sessConfigIdGenerator.getNext()
+  this.type = type
+  this.name = name
+  this.config = configParam
+  this.description = description
+  this.uuid = uuid || uuidv4()
 
-    this.parent = null
-    this.subSessions = []
+  this.parent = null
+  this.subSessions = []
   }
 
   addSessionConfig(sessionNode: SessionConfig, _index?: number) {
-    if (this.type === 'node') {
-      throw new Error('session node can not add sub-config')
-    }
+  if (this.type === 'node') {
+    throw new Error('session node can not add sub-config')
+  }
 
-    sessionNode.parent = this
-    // emit add-session
+  sessionNode.parent = this
+  // emit add-session
   }
 
   update(name: string = '', configParam?: ShellConfig | undefined, description?: string | undefined) {
-    if (name) {
-      this.name = name
-    }
-    if (configParam) {
-      this.config = configParam
-    }
-    if (description) {
-      this.description = description
-    }
+  if (name) {
+    this.name = name
+  }
+  if (configParam) {
+    this.config = configParam
+  }
+  if (description) {
+    this.description = description
+  }
 
-    // TODO: update instance
+  // TODO: update instance
   }
 
   findSubSessionConfig(id: number): SessionFindResult {
-    const ret: SessionFindResult = {
-      sessionConfig: null,
-      index: -1
-    }
+  const ret: SessionFindResult = {
+    sessionConfig: null,
+    index: -1
+  }
 
-    for (let i: number = 0; i < this.subSessions.length; i++) {
-      const sessionConfig = this.subSessions[i]
-      if (sessionConfig._id === id) {
-        ret.sessionConfig = sessionConfig
-        ret.index = i
-        break
-      }
+  for (let i: number = 0; i < this.subSessions.length; i++) {
+    const sessionConfig = this.subSessions[i]
+    if (sessionConfig._id === id) {
+    ret.sessionConfig = sessionConfig
+    ret.index = i
+    break
     }
+  }
 
-    return ret
+  return ret
   }
 
   removeSubSessionConfig(session: SessionConfig | number, move: boolean = false): void {
-    let removeSession: SessionConfig[]
-    let removeIdx: number
-    removeIdx = typeof session === 'number'
-      ? session
-      : this.subSessions.findIndex((val: SessionConfig) => {
-          return val._id = session._id
-        })
+  let removeSession: SessionConfig[]
+  let removeIdx: number
+  removeIdx = typeof session === 'number'
+    ? session
+    : this.subSessions.findIndex((val: SessionConfig) => {
+      return val._id = session._id
+    })
 
-    removeSession = this.subSessions.splice(removeIdx, 1)
-    if (move) {
-      return
-    }
+  removeSession = this.subSessions.splice(removeIdx, 1)
+  if (move) {
+    return
+  }
 
-    // 递归删除子节点
-    const curRemoveNode: SessionConfig = removeSession[0]
-    for (let i: number = curRemoveNode.subSessions.length - 1; i > 0; i--) {
-      const sessItem = curRemoveNode.subSessions[i]
-      curRemoveNode.removeSubSessionConfig(sessItem)
-    }
-    // TODO: 通知配置节点被删除
+  // 递归删除子节点
+  const curRemoveNode: SessionConfig = removeSession[0]
+  for (let i: number = curRemoveNode.subSessions.length - 1; i > 0; i--) {
+    const sessItem = curRemoveNode.subSessions[i]
+    curRemoveNode.removeSubSessionConfig(sessItem)
+  }
+  // TODO: 通知配置节点被删除
   }
 
   duplicate(): SessionConfig {
-    const duplicate = (parent: SessionConfig): SessionConfig => {
-      const config: SessionConfig = new SessionConfig(
-        parent.name,
-        parent.type,
-        parent.config ? parent.config : null,
-        parent.description
-      )
+  const duplicate = (parent: SessionConfig): SessionConfig => {
+    const config: SessionConfig = new SessionConfig(
+    parent.name,
+    parent.type,
+    parent.config ? parent.config : null,
+    parent.description
+    )
 
-      parent.subSessions.forEach((subSession) => {
-        const newSubSession = duplicate(subSession)
-        config.addSessionConfig(newSubSession)
-      })
+    parent.subSessions.forEach((subSession) => {
+    const newSubSession = duplicate(subSession)
+    config.addSessionConfig(newSubSession)
+    })
 
-      return config
-    }
+    return config
+  }
 
-    return duplicate(this)
+  return duplicate(this)
   }
 
   toJSONObject(recursion?: boolean, id?: boolean): object {
-    let subSessions: object[] | null = null
-    if (this.type !== 'node' && recursion) {
-      subSessions = this.subSessions.map(sessionObj => sessionObj.toJSONObject(!!recursion, !!id))
-    }
+  let subSessions: object[] | null = null
+  if (this.type !== 'node' && recursion) {
+    subSessions = this.subSessions.map(sessionObj => sessionObj.toJSONObject(!!recursion, !!id))
+  }
 
-    const sessObj: {
-      name: string
-      config: ShellConfig | null
-      description: string
-      type: SessionConfigNodeType
-      uuid: string
-      subSessions?: object[] | null
-    } = {
-      name: this.name,
-      config: this.config,
-      description: this.description,
-      type: this.type,
-      uuid: this.uuid
-    }
+  const sessObj: {
+    name: string
+    config: ShellConfig | null
+    description: string
+    type: SessionConfigNodeType
+    uuid: string
+    subSessions?: object[] | null
+  } = {
+    name: this.name,
+    config: this.config,
+    description: this.description,
+    type: this.type,
+    uuid: this.uuid
+  }
 
-    if (subSessions) {
-      sessObj.subSessions = subSessions
-    }
+  if (subSessions) {
+    sessObj.subSessions = subSessions
+  }
 
-    return sessObj
+  return sessObj
   }
 }

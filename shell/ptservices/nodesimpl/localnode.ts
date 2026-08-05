@@ -12,7 +12,7 @@ class LOCALNodes extends NxNodeServer {
   fsHandlers: number[] = []
 
   constructor(uuid: string, connProtocol: string, sessionConfig: any) {
-    super(uuid, connProtocol, sessionConfig)
+  super(uuid, connProtocol, sessionConfig)
   }
 
   async _createConnection() {
@@ -25,31 +25,31 @@ class LOCALNodes extends NxNodeServer {
   }
 
   _removeOpenedHandler(handler: number) {
-    const idx = this.openedHandlers.findIndex(val => val === handler)
-    if (idx > -1) {
-      this.openedHandlers.splice(idx, 1)
-    }
+  const idx = this.openedHandlers.findIndex(val => val === handler)
+  if (idx > -1) {
+    this.openedHandlers.splice(idx, 1)
+  }
   }
 
   async _prepareConnection(reuseConnId: number): Promise<number> {
-    let connId = reuseConnId
-    if (reuseConnId === -1) {
-      connId = await this.createConnection()
-    }
-    return connId
+  let connId = reuseConnId
+  if (reuseConnId === -1) {
+    connId = await this.createConnection()
+  }
+  return connId
   }
 
   async getTerminalInstance(reuseConnId: number = -1) {
   }
 
   async getFSInstance(reuseConnId: number = -1): Promise<number> {
-    const fs = new LOCALFileSystem(this)
-    const handler = createObjectHandle(fs)
-    this.openedHandlers.push(handler)
-    fs.once('dispose', () => {
-      this._removeOpenedHandler(handler)
-    })
-    return handler
+  const fs = new LOCALFileSystem(this)
+  const handler = createObjectHandle(fs)
+  this.openedHandlers.push(handler)
+  fs.once('dispose', () => {
+    this._removeOpenedHandler(handler)
+  })
+  return handler
   }
 
   async getNetInstance(reuseConnId: number = -1) {}
@@ -57,14 +57,14 @@ class LOCALNodes extends NxNodeServer {
   async getUserInstance(reuseConnId: number = -1) {}
 
   dispose() {
-    if (this.openedHandlers.length) {
-      for (let i = 0; i < this.openedHandlers.length; i++) {
-        const handleId = this.openedHandlers[i]
-        closeObject(handleId)
-      }
+  if (this.openedHandlers.length) {
+    for (let i = 0; i < this.openedHandlers.length; i++) {
+    const handleId = this.openedHandlers[i]
+    closeObject(handleId)
     }
-    this.emit('dispose')
-    this.removeAllListeners()
+  }
+  this.emit('dispose')
+  this.removeAllListeners()
   }
 }
 

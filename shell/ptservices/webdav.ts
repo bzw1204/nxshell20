@@ -10,81 +10,81 @@ class WDFileSystem extends PtFileSystem {
   authConfig: any = null
 
   constructor(sessConfig: any) {
-    super()
-    this.openedFiles = Object.create(null)
-    this.authConfig = sessConfig
+  super()
+  this.openedFiles = Object.create(null)
+  this.authConfig = sessConfig
   }
 
   async connect(): Promise<boolean> {
-    const url = this.authConfig.url
-    const options = {
-      authType: AuthType.Password,
-      username: this.authConfig.username,
-      password: this.authConfig.password
-    }
-    this.webDavClient = createClient(url, options)
-    return true
+  const url = this.authConfig.url
+  const options = {
+    authType: AuthType.Password,
+    username: this.authConfig.username,
+    password: this.authConfig.password
+  }
+  this.webDavClient = createClient(url, options)
+  return true
   }
 
   async readdir(location: string): Promise<any> {
-    const list = await this.webDavClient.getDirectoryContents(location)
-    return list
+  const list = await this.webDavClient.getDirectoryContents(location)
+  return list
   }
 
   async stat(path: string): Promise<any> {
-    const s = await this.webDavClient.stat(path)
-    return s
+  const s = await this.webDavClient.stat(path)
+  return s
   }
 
   async lstat(path: string): Promise<any> {
-    return await this.stat(path)
+  return await this.stat(path)
   }
 
   async rename(src: string, dest: string): Promise<boolean> {
-    await this.webDavClient.copyFile(src, dest)
-    return true
+  await this.webDavClient.copyFile(src, dest)
+  return true
   }
 
   async mkdir(path: string, attrs?: any): Promise<boolean> {
-    await this.webDavClient.createDirectory(path)
-    return true
+  await this.webDavClient.createDirectory(path)
+  return true
   }
 
   async rmdir(path: string): Promise<boolean> {
-    await this.unlink(path)
-    return true
+  await this.unlink(path)
+  return true
   }
 
   async open(filename: string, flags: any): Promise<string> {
-    const readStrem = await this.webDavClient.createReadStream(filename)
-    this.openedFiles[filename] = readStrem
-    return filename
+  const readStrem = await this.webDavClient.createReadStream(filename)
+  this.openedFiles[filename] = readStrem
+  return filename
   }
 
   async read(handle: any, buffer: Buffer, offset: number, length: number, position: number) {
   }
 
   async close(handle: any): Promise<boolean> {
-    if (!this.openedFiles[handle]) {
-      return false
-    }
-    this.openedFiles[handle].destroy()
-    delete this.openedFiles[handle]
-    return true
+  if (!this.openedFiles[handle]) {
+    return false
+  }
+  this.openedFiles[handle].destroy()
+  delete this.openedFiles[handle]
+  return true
   }
 
   async unlink(path: string): Promise<boolean> {
-    await this.webDavClient.deleteFile(path)
-    return true
+  await this.webDavClient.deleteFile(path)
+  return true
   }
 
   dispose() {
-    for (const index in this.openedFiles) {
-      this.close(index)
-    }
-    if (this.webDavClient) {
-      this.webDavClient = null
-    }
+  for (const index in this.openedFiles) {
+    this.close(index)
+  }
+  if (this.webDavClient) {
+    this.webDavClient = null
+  }
   }
 }
 

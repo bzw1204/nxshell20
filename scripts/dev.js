@@ -37,13 +37,13 @@ const injectAppPackage = {
   version: shellPackage.version,
   main: ptservicesOutput,
   resources: {
-    icon: '',
-    path: ptservicesDir,
-    index: 'http://localhost:8080'
+  icon: '',
+  path: ptservicesDir,
+  index: 'http://localhost:8080'
   },
   start: {
-    view: 'mainWindow',
-    viewFlags: ['frameless', 'hidden']
+  view: 'mainWindow',
+  viewFlags: ['frameless', 'hidden']
   }
 }
 
@@ -58,29 +58,29 @@ function prefixOutput(child, prefix) {
 
 function killTree(child) {
   if (!child || child.killed || child.exitCode !== null) {
-    return
+  return
   }
   try {
-    process.kill(-child.pid, 'SIGTERM')
+  process.kill(-child.pid, 'SIGTERM')
   } catch(e) {
-    try {
-      child.kill('SIGTERM')
-    } catch(_) {}
+  try {
+    child.kill('SIGTERM')
+  } catch(_) {}
   }
   setTimeout(() => {
+  try {
+    process.kill(-child.pid, 'SIGKILL')
+  } catch(e) {
     try {
-      process.kill(-child.pid, 'SIGKILL')
-    } catch(e) {
-      try {
-        child.kill('SIGKILL')
-      } catch(_) {}
-    }
+    child.kill('SIGKILL')
+    } catch(_) {}
+  }
   }, 5000)
 }
 
 function cleanup(code = 0) {
   if (children.length === 0) {
-    return
+  return
   }
   console.log('\nStopping dev processes...')
   children.forEach(killTree)
@@ -92,47 +92,47 @@ process.on('SIGTERM', () => cleanup(0))
 
 function waitForServer(url, timeout = 60000) {
   return new Promise((resolve, reject) => {
-    const start = Date.now()
-    const timer = setInterval(() => {
-      const req = http.get(url, (res) => {
-        res.resume()
-        if (res.statusCode && res.statusCode < 500) {
-          clearInterval(timer)
-          resolve()
-        }
-      })
-      req.on('error', () => {
-        if (Date.now() - start > timeout) {
-          clearInterval(timer)
-          reject(new Error(`Timeout waiting for shell dev server at ${url}`))
-        }
-      })
-    }, 500)
+  const start = Date.now()
+  const timer = setInterval(() => {
+    const req = http.get(url, (res) => {
+    res.resume()
+    if (res.statusCode && res.statusCode < 500) {
+      clearInterval(timer)
+      resolve()
+    }
+    })
+    req.on('error', () => {
+    if (Date.now() - start > timeout) {
+      clearInterval(timer)
+      reject(new Error(`Timeout waiting for shell dev server at ${url}`))
+    }
+    })
+  }, 500)
   })
 }
 
 function runCommand(name, cmd, args, cwd, env = process.env) {
   const child = spawn(cmd, args, {
-    cwd,
-    env,
-    detached: true,
-    stdio: ['ignore', 'pipe', 'pipe']
+  cwd,
+  env,
+  detached: true,
+  stdio: ['ignore', 'pipe', 'pipe']
   })
   children.push(child)
   prefixOutput(child, name)
   child.on('exit', (code) => {
-    console.log(`[${name}] exited with code ${code}`)
-    cleanup(code || 0)
+  console.log(`[${name}] exited with code ${code}`)
+  cleanup(code || 0)
   })
   return child
 }
 
 function runBuild(name, cmd, args, cwd, env = process.env) {
   const child = spawn(cmd, args, {
-    cwd,
-    env,
-    detached: true,
-    stdio: ['ignore', 'pipe', 'pipe']
+  cwd,
+  env,
+  detached: true,
+  stdio: ['ignore', 'pipe', 'pipe']
   })
   prefixOutput(child, name)
   return child
@@ -140,13 +140,13 @@ function runBuild(name, cmd, args, cwd, env = process.env) {
 
 function waitForChild(child) {
   return new Promise((resolve, reject) => {
-    child.on('exit', (code) => {
-      if (code === 0) {
-        resolve()
-      } else {
-        reject(new Error(`${child.spawnargs.join(' ')} exited with code ${code}`))
-      }
-    })
+  child.on('exit', (code) => {
+    if (code === 0) {
+    resolve()
+    } else {
+    reject(new Error(`${child.spawnargs.join(' ')} exited with code ${code}`))
+    }
+  })
   })
 }
 
@@ -158,14 +158,14 @@ runCommand('shell', 'npm', ['run', 'serve'], shellDir, envForWebpack())
 
 Promise.all([buildPromise, waitForServer('http://localhost:8080')])
   .then(() => {
-    console.log('Shell dev server ready, starting core...')
-    const env = {
-      ...envForElectron(),
-      POWERTOOLS_DEV_PACKAGE: JSON.stringify(injectAppPackage)
-    }
-    runCommand('core', 'npm', ['run', 'dev'], coreDir, env)
+  console.log('Shell dev server ready, starting core...')
+  const env = {
+    ...envForElectron(),
+    POWERTOOLS_DEV_PACKAGE: JSON.stringify(injectAppPackage)
+  }
+  runCommand('core', 'npm', ['run', 'dev'], coreDir, env)
   })
   .catch((err) => {
-    console.error(err.message)
-    cleanup(1)
+  console.error(err.message)
+  cleanup(1)
   })

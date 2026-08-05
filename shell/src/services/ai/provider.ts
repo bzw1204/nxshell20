@@ -17,12 +17,12 @@ export async function chat(messages: any, onChunk?: (_chunk: string) => void) {
   const provider = providers[providerName]
 
   if (!provider) {
-    throw new Error(`Unknown AI provider: ${providerName}`)
+  throw new Error(`Unknown AI provider: ${providerName}`)
   }
 
   const providerConfig = (config as any)[providerName]
   if (!providerConfig) {
-    throw new Error(`No config for provider: ${providerName}`)
+  throw new Error(`No config for provider: ${providerName}`)
   }
 
   return provider.chat(messages, providerConfig, onChunk)
@@ -36,34 +36,34 @@ export async function chat(messages: any, onChunk?: (_chunk: string) => void) {
  */
 export function buildSystemPrompt(context: any = {}) {
   const parts = [
-    'You are an AI assistant embedded in NXShell, a multi-protocol terminal application.',
-    'You help users understand terminal output, diagnose errors, and suggest commands.',
-    'Rules:',
-    '- Respond concisely in the same language as the user\'s input.',
-    '- When suggesting commands, wrap them in backticks for easy copying.',
-    '- Always explain what a suggested command does before showing it.',
-    '- Never suggest destructive commands without explicit warning.',
-    '- If the user selects error output, explain the error and suggest a fix.'
+  'You are an AI assistant embedded in NXShell, a multi-protocol terminal application.',
+  'You help users understand terminal output, diagnose errors, and suggest commands.',
+  'Rules:',
+  '- Respond concisely in the same language as the user\'s input.',
+  '- When suggesting commands, wrap them in backticks for easy copying.',
+  '- Always explain what a suggested command does before showing it.',
+  '- Never suggest destructive commands without explicit warning.',
+  '- If the user selects error output, explain the error and suggest a fix.'
   ]
 
   if (context.hostInfo) {
-    const { host, username, os } = context.hostInfo
-    parts.push(`Current host: ${username || 'unknown'}@${host || 'unknown'}`)
-    if (os) {
-      parts.push(`OS: ${os}`)
-    }
+  const { host, username, os } = context.hostInfo
+  parts.push(`Current host: ${username || 'unknown'}@${host || 'unknown'}`)
+  if (os) {
+    parts.push(`OS: ${os}`)
+  }
   }
 
   if (context.sessionType) {
-    parts.push(`Session type: ${context.sessionType}`)
+  parts.push(`Session type: ${context.sessionType}`)
   }
 
   if (context.selectedText) {
-    parts.push(`User selected the following text:\n\`\`\`\n${context.selectedText}\n\`\`\``)
+  parts.push(`User selected the following text:\n\`\`\`\n${context.selectedText}\n\`\`\``)
   }
 
   if (context.recentOutput) {
-    parts.push(`Recent terminal output (last ${context.recentLines || 50} lines):\n\`\`\`\n${context.recentOutput}\n\`\`\``)
+  parts.push(`Recent terminal output (last ${context.recentLines || 50} lines):\n\`\`\`\n${context.recentOutput}\n\`\`\``)
   }
 
   return parts.join('\n')
@@ -79,8 +79,8 @@ export function buildSystemPrompt(context: any = {}) {
 export async function explainError(context: any, onChunk?: (_chunk: string) => void) {
   const systemPrompt = buildSystemPrompt(context)
   const messages = [
-    { role: 'system', content: systemPrompt },
-    { role: 'user', content: 'Please explain this error/output and suggest how to fix it.' }
+  { role: 'system', content: systemPrompt },
+  { role: 'user', content: 'Please explain this error/output and suggest how to fix it.' }
   ]
   return chat(messages, onChunk)
 }
@@ -96,8 +96,8 @@ export async function explainError(context: any, onChunk?: (_chunk: string) => v
 export async function generateCommand(naturalLanguage: string, context: any, onChunk?: (_chunk: string) => void) {
   const systemPrompt = buildSystemPrompt(context)
   const messages = [
-    { role: 'system', content: systemPrompt },
-    { role: 'user', content: `Generate a shell command to: ${naturalLanguage}` }
+  { role: 'system', content: systemPrompt },
+  { role: 'user', content: `Generate a shell command to: ${naturalLanguage}` }
   ]
   return chat(messages, onChunk)
 }

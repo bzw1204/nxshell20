@@ -5,7 +5,7 @@ const nodeImplRegistry: any = Object.create(null)
 function register(nodeProtocol: string, nodeImplClass: any): void {
   const protocol = nodeProtocol.toUpperCase()
   if (!(protocol in PROTOCOLS)) {
-    throw new Error(`Unimplementd protocol: ${nodeProtocol}`)
+  throw new Error(`Unimplementd protocol: ${nodeProtocol}`)
   }
   nodeImplRegistry[protocol] = nodeImplClass
 }

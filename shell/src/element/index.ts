@@ -3,6 +3,6 @@ import 'element-plus/dist/index.css'
 
 export default {
   install(app) {
-    app.use(ElementPlus, { size: 'small', zIndex: 3000 })
+  app.use(ElementPlus, { size: 'small', zIndex: 3000 })
   }
 }

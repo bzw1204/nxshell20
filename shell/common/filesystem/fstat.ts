@@ -48,80 +48,80 @@ class Stats {
 class FStats {
   stats: Stats
   constructor(stats: any) {
-    this.stats = stats
+  this.stats = stats
   }
 
   isBlockDevice() {
-    return S_ISBLK(this.stats.mode)
+  return S_ISBLK(this.stats.mode)
   }
 
   isCharacterDevice() {
-    return S_ISCHR(this.stats.mode)
+  return S_ISCHR(this.stats.mode)
   }
 
   isDirectory() {
-    return S_ISDIR(this.stats.mode)
+  return S_ISDIR(this.stats.mode)
   }
 
   isFIFO() {
-    return S_ISFIFO(this.stats.mode)
+  return S_ISFIFO(this.stats.mode)
   }
 
   isFile() {
-    return S_ISREG(this.stats.mode)
+  return S_ISREG(this.stats.mode)
   }
 
   isSocket() {
-    return S_ISSOCK(this.stats.mode)
+  return S_ISSOCK(this.stats.mode)
   }
 
   isSymbolicLink() {
-    return S_ISLNK(this.stats.mode)
+  return S_ISLNK(this.stats.mode)
   }
 
   getUid() {
-    return this.stats.uid
+  return this.stats.uid
   }
 
   getGid() {
-    return this.stats.gid
+  return this.stats.gid
   }
 
   getSize() {
-    return this.stats.size
+  return this.stats.size
   }
 
   getATime() {
-    return this.stats.atime
+  return this.stats.atime
   }
 
   getMTime() {
-    return this.stats.mtime
+  return this.stats.mtime
   }
 
   get mtime() {
-    return this.getMTime()
+  return this.getMTime()
   }
 
   getPermsString() {
-    const perms = PERMS.map((mask, idx) => {
-      if (mask & this.stats.mode) {
-        return PERMS_CHAR[idx]
-      } else {
-        return '-'
-      }
-    })
-    let d = '-'
-    if (this.isDirectory()) {
-      d = 'd'
+  const perms = PERMS.map((mask, idx) => {
+    if (mask & this.stats.mode) {
+    return PERMS_CHAR[idx]
+    } else {
+    return '-'
     }
+  })
+  let d = '-'
+  if (this.isDirectory()) {
+    d = 'd'
+  }
 
-    return `${d}${perms.join('')}`
+  return `${d}${perms.join('')}`
   }
 
   getPermsHex() {
-    const hexStr = this.stats.mode.toString(8)
-    return hexStr.slice(-3, hexStr.length + 1)
+  const hexStr = this.stats.mode.toString(8)
+  return hexStr.slice(-3, hexStr.length + 1)
   }
 }
 

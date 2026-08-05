@@ -24,15 +24,15 @@ interface Settings {
 const DEFAULT_SETTINGS: Settings = {
   version: 2,
   terminal: {
-    fontFamily: '',
-    fontSize: 14,
-    fontWeight: 'normal',
-    xtermTheme: 'Night_3024',
-    cursorBlink: false,
-    cursorStyle: 'block',
-    lineHeight: 1.0,
-    letterSpacing: 0,
-    charset: 'utf-8'
+  fontFamily: '',
+  fontSize: 14,
+  fontWeight: 'normal',
+  xtermTheme: 'Night_3024',
+  cursorBlink: false,
+  cursorStyle: 'block',
+  lineHeight: 1.0,
+  letterSpacing: 0,
+  charset: 'utf-8'
   },
   locale: 'zh-CN',
   keymap: {},
@@ -47,32 +47,32 @@ let currentSettings: Settings | null = null
  */
 async function loadSettings(): Promise<Settings> {
   if (currentSettings) {
-    return currentSettings
+  return currentSettings
   }
   const localStorage = Storage.localStorage
   const settingsPath = path.join(localStorage.getAppDataDirty(), SETTINGS_FILE)
   let settings: Settings = { ...DEFAULT_SETTINGS }
   try {
-    const raw = await localStorage.readFile(settingsPath)
-    if (raw) {
-      const parsed = JSON.parse(raw) as Settings
-      settings = {
-        ...DEFAULT_SETTINGS,
-        ...parsed,
-        terminal: {
-          ...DEFAULT_SETTINGS.terminal,
-          ...(parsed.terminal || {})
-        },
-        xterm: {
-          ...(parsed.xterm || {})
-        },
-        storage: {
-          ...(parsed.storage || {})
-        }
-      }
+  const raw = await localStorage.readFile(settingsPath)
+  if (raw) {
+    const parsed = JSON.parse(raw) as Settings
+    settings = {
+    ...DEFAULT_SETTINGS,
+    ...parsed,
+    terminal: {
+      ...DEFAULT_SETTINGS.terminal,
+      ...(parsed.terminal || {})
+    },
+    xterm: {
+      ...(parsed.xterm || {})
+    },
+    storage: {
+      ...(parsed.storage || {})
     }
+    }
+  }
   } catch(e: unknown) {
-    console.warn('[SettingsManager] Failed to load settings.json, using defaults:', (e as Error).message)
+  console.warn('[SettingsManager] Failed to load settings.json, using defaults:', (e as Error).message)
   }
   currentSettings = settings
   await saveSettings(settings)
@@ -88,9 +88,9 @@ async function saveSettings(settings?: Settings): Promise<void> {
   const localStorage = Storage.localStorage
   const settingsPath = path.join(localStorage.getAppDataDirty(), SETTINGS_FILE)
   try {
-    await localStorage.writeFile(settingsPath, JSON.stringify(data, null, 2))
+  await localStorage.writeFile(settingsPath, JSON.stringify(data, null, 2))
   } catch(e: unknown) {
-    console.warn('[SettingsManager] Failed to save settings.json:', (e as Error).message)
+  console.warn('[SettingsManager] Failed to save settings.json:', (e as Error).message)
   }
 }
 
@@ -135,7 +135,7 @@ async function reloadSettings(): Promise<Settings> {
 
 function getProfile(categoryName: string): Profile | null {
   if (!currentSettings) {
-    return null
+  return null
   }
   const profile = currentSettings[categoryName]
   return (typeof profile === 'object' && profile !== null) ? profile as Profile : null
@@ -145,7 +145,7 @@ async function setProfile(categoryName: string, profile: Profile): Promise<void>
   const settings = await loadSettings()
   settings[categoryName] = profile
   if (categoryName === 'xterm') {
-    settings.terminal = { ...settings.terminal, ...profile }
+  settings.terminal = { ...settings.terminal, ...profile }
   }
   await saveSettings(settings)
 }
@@ -154,13 +154,13 @@ async function updateProfile(categoryName: string, profile: Partial<Profile>): P
   const settings = await loadSettings()
   const old = settings[categoryName] as Profile || {}
   for (const key in profile) {
-    if (Object.hasOwn(profile, key)) {
-      old[key] = profile[key]
-    }
+  if (Object.hasOwn(profile, key)) {
+    old[key] = profile[key]
+  }
   }
   settings[categoryName] = old
   if (categoryName === 'xterm') {
-    settings.terminal = { ...settings.terminal, ...old }
+  settings.terminal = { ...settings.terminal, ...old }
   }
   await saveSettings(settings)
 }

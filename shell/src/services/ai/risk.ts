@@ -63,19 +63,19 @@ const WARNING_PATTERNS = [
  */
 export function gradeCommand(command: string) {
   if (!command || typeof command !== 'string') {
-    return { level: 'safe', reason: null }
+  return { level: 'safe', reason: null }
   }
 
   for (const rule of DANGEROUS_PATTERNS) {
-    if (rule.pattern.test(command)) {
-      return { level: 'dangerous', reason: rule.reason }
-    }
+  if (rule.pattern.test(command)) {
+    return { level: 'dangerous', reason: rule.reason }
+  }
   }
 
   for (const rule of WARNING_PATTERNS) {
-    if (rule.pattern.test(command)) {
-      return { level: 'warning', reason: rule.reason }
-    }
+  if (rule.pattern.test(command)) {
+    return { level: 'warning', reason: rule.reason }
+  }
   }
 
   return { level: 'safe', reason: null }
@@ -101,16 +101,16 @@ export function requiresConfirmation(command: string) {
  */
 export function riskLabel(level: string, locale: string = 'zh-CN') {
   const labels = {
-    'zh-CN': {
-      safe: '🟢 只读',
-      warning: '🟡 有副作用',
-      dangerous: '🔴 破坏性'
-    },
-    'en-US': {
-      safe: '🟢 Read-only',
-      warning: '🟡 Side effects',
-      dangerous: '🔴 Destructive'
-    }
+  'zh-CN': {
+    safe: '🟢 只读',
+    warning: '🟡 有副作用',
+    dangerous: '🔴 破坏性'
+  },
+  'en-US': {
+    safe: '🟢 Read-only',
+    warning: '🟡 Side effects',
+    dangerous: '🔴 Destructive'
+  }
   }
   return ((labels as any)[locale] || labels['zh-CN'])[level] || level
 }

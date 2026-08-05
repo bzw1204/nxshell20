@@ -8,9 +8,9 @@ export interface IXtermProfile {
 
 export function getDefaultIXtermProfile(): IXtermProfile {
   return {
-    xterm: 'xterm',
-    fontSize: 14,
-    fontWeight: 'normal',
-    xtermTheme: 'default'
+  xterm: 'xterm',
+  fontSize: 14,
+  fontWeight: 'normal',
+  xtermTheme: 'default'
   }
 }

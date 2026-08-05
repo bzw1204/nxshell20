@@ -17,7 +17,7 @@ import '@/icons'
 // Suppress benign ResizeObserver loop warning
 window.addEventListener('error', (e) => {
   if (e.message === 'ResizeObserver loop completed with undelivered notifications.') {
-    e.stopImmediatePropagation()
+  e.stopImmediatePropagation()
   }
 })
 
@@ -42,9 +42,9 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 
 window.addEventListener('keydown', (evt) => {
   if (evt.ctrlKey && evt.key === 'r') {
-    evt.preventDefault()
+  evt.preventDefault()
   }
   if (evt.metaKey && evt.key === 'r') {
-    evt.preventDefault()
+  evt.preventDefault()
   }
 })

@@ -12,23 +12,23 @@ class NxLoggerServer extends NxLogger {
   logger: any = null
 
   constructor(logFile: string) {
-    super(logFile)
-    this._create_logger()
+  super(logFile)
+  this._create_logger()
   }
 
   _create_logger() {
-    const logger = winston.createLogger({
-      format: rawFormat,
-      transports: [
-        new winston.transports.File({ filename: this.file })
-      ],
-      exitOnError: false
-    })
-    this.logger = logger
+  const logger = winston.createLogger({
+    format: rawFormat,
+    transports: [
+    new winston.transports.File({ filename: this.file })
+    ],
+    exitOnError: false
+  })
+  this.logger = logger
   }
 
   info(s: string) {
-    this.logger.info(s)
+  this.logger.info(s)
   }
 }
 

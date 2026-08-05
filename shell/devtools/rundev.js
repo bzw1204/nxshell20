@@ -14,13 +14,13 @@ const injectAppPackage = {
   version: require('../package.json').version,
   main: path.join(__dirname, '../ptservices', 'index.js'),
   resources: {
-    icon: '',
-    path: path.join(__dirname, '../ptservices'),
-    index: 'http://localhost:8080'
+  icon: '',
+  path: path.join(__dirname, '../ptservices'),
+  index: 'http://localhost:8080'
   },
   start: {
-    view: 'mainWindow',
-    viewFlags: ['frameless', 'hidden']
+  view: 'mainWindow',
+  viewFlags: ['frameless', 'hidden']
   }
 }
 
@@ -28,8 +28,8 @@ process.chdir(path.join(__dirname, '..', '..', 'core'))
 console.log('current dir:', process.cwd())
 const npmCmd = exec('npm run dev', {
   env: {
-    ...process.env,
-    POWERTOOLS_DEV_PACKAGE: JSON.stringify(injectAppPackage)
+  ...process.env,
+  POWERTOOLS_DEV_PACKAGE: JSON.stringify(injectAppPackage)
   }
 })
 

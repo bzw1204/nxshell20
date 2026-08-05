@@ -27,10 +27,10 @@ const components = [PtFile, PtFolder, NSpace, NIcon, PtGridView, PtGridViewItem,
 export { NxButton, PtXterm }
 export default {
   install(app) {
-    app.use(PtElementResizeDetector)
-    app.use(PtMenuManager)
-    app.use(PtContextMenu)
-    app.use(MouseDrag)
-    components.forEach(component => app.component(component.name, component))
+  app.use(PtElementResizeDetector)
+  app.use(PtMenuManager)
+  app.use(PtContextMenu)
+  app.use(MouseDrag)
+  components.forEach(component => app.component(component.name, component))
   }
 }

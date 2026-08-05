@@ -17,29 +17,29 @@ interface IProfile {
 async function migrateFromLegacy(): Promise<void> {
   const settings = await loadSettings()
   if (settings.version >= 2 && settings.xterm && Object.keys(settings.xterm).length > 0) {
-    return
+  return
   }
 
   try {
-    // 从旧路径读取加密的 __GLOBAL_PROFILE__
-    const localStorage = Storage.localStorage
-    const legacyProfile = (await localStorage.readLegacy('GLOBAL_PROFILE')) as IProfile | null
-    if (legacyProfile) {
-      const xterm = legacyProfile.xterm as IProfile | undefined
-      if (xterm) {
-        settings.xterm = { ...(settings.xterm || {}), ...xterm }
-        settings.terminal = { ...settings.terminal, ...xterm }
-      }
-      const storage = legacyProfile.storage as IProfile | undefined
-      if (storage) {
-        settings.storage = { ...(settings.storage || {}), ...storage }
-      }
-      settings.version = 2
-      await saveSettings(settings)
-      console.log('[globalSetting] Migrated legacy __GLOBAL_PROFILE__ to settings.json')
+  // 从旧路径读取加密的 __GLOBAL_PROFILE__
+  const localStorage = Storage.localStorage
+  const legacyProfile = (await localStorage.readLegacy('GLOBAL_PROFILE')) as IProfile | null
+  if (legacyProfile) {
+    const xterm = legacyProfile.xterm as IProfile | undefined
+    if (xterm) {
+    settings.xterm = { ...(settings.xterm || {}), ...xterm }
+    settings.terminal = { ...settings.terminal, ...xterm }
     }
+    const storage = legacyProfile.storage as IProfile | undefined
+    if (storage) {
+    settings.storage = { ...(settings.storage || {}), ...storage }
+    }
+    settings.version = 2
+    await saveSettings(settings)
+    console.log('[globalSetting] Migrated legacy __GLOBAL_PROFILE__ to settings.json')
+  }
   } catch(e: unknown) {
-    console.warn('[globalSetting] Legacy migration skipped:', e)
+  console.warn('[globalSetting] Legacy migration skipped:', e)
   }
 }
 
