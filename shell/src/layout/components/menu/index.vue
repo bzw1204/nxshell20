@@ -11,6 +11,7 @@ import mountManager from '@/services/storage/mountManager'
 import { useNxTabsStore, useSessionStore } from '@/store'
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { shellModalInstance } from '@/views/components/session'
+import MountManager from '@/views/components/mount/MountManager.vue'
 import NxFolderDialog from './components/FolderDialog.vue'
 
 const sessionTreeRef = ref()

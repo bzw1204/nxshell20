@@ -22,15 +22,15 @@ all: dist
 install: core/node_modules shell/node_modules node_modules
 
 core/node_modules: core/package.json
-	cd core && pnpm install --dev
+	cd core && pnpm install
 	touch $@
 
 shell/node_modules: shell/package.json
-	cd shell && pnpm install --dev
+	cd shell && pnpm install
 	touch $@
 
 node_modules: package.json
-	pnpm install --dev
+	pnpm install
 	touch $@
 
 # -----------------------------------------------------------------------------
@@ -68,7 +68,7 @@ shell: shell/node_modules
 native: pack
 	mkdir -p pack/native
 	cp build/native-package.json pack/native/package.json
-	cd pack/native && pnpm install --dev
+	cd pack/native && pnpm install
 	cd pack/native && pnpm exec electron-rebuild -f -v $(ELECTRON_VERSION) -w serialport,node-pty
 
 # -----------------------------------------------------------------------------
