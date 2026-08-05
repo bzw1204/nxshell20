@@ -1,6 +1,3 @@
-<script>
-</script>
-
 <script setup>
 import { useI18n } from 'vue-i18n'
 
@@ -13,9 +10,7 @@ const props = defineProps({
 
 const emits = defineEmits(['cancel', 'ok'])
 
-export default {
-  name: 'NxModal'
-}
+defineOptions({ name: 'NxModal' })
 
 const { t } = useI18n()
 

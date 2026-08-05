@@ -1,6 +1,3 @@
-<script>
-</script>
-
 <script setup>
 import { computed, getCurrentInstance, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -17,9 +14,7 @@ const props = defineProps({
   }
 })
 
-export default {
-  name: 'PtMenuItem'
-}
+defineOptions({ name: 'PtMenuItem' })
 
 const { t } = useI18n()
 const submenu = ref()

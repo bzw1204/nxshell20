@@ -28,12 +28,6 @@ module.exports = {
         }
       },
       {
-        test: /\.js$/,
-        use: {
-          loader: 'babel-loader'
-        }
-      },
-      {
         test: /\.node$/,
         loader: 'node-loader'
       }

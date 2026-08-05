@@ -1,6 +1,3 @@
-<script>
-</script>
-
 <script setup>
 import { useI18n } from 'vue-i18n'
 
@@ -32,9 +29,7 @@ const _props = defineProps({
   }
 })
 
-export default {
-  name: 'NxButton'
-}
+defineOptions({ name: 'NxButton' })
 
 const { t } = useI18n()
 </script>

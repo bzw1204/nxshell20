@@ -32,6 +32,11 @@ module.exports = {
       }
     },
     plugins: [
+      // Strip "node:" scheme so existing fallbacks (path/events/stream/...) apply.
+      // Webpack 5 doesn't handle the "node:" URI in web/electron-renderer targets.
+      new webpack.NormalModuleReplacementPlugin(/^node:/, (resource) => {
+        resource.request = resource.request.replace(/^node:/, '')
+      }),
       new webpack.ProvidePlugin({
         Buffer: ['buffer', 'Buffer'],
         process: 'process/browser'

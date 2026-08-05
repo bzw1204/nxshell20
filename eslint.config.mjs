@@ -8,7 +8,8 @@ export default antfu({
     'node_modules',
     'public',
     'nginx_configs',
-    '*.md'
+    '*.md',
+    '*.yaml'
   ],
   rules: {
     'node/prefer-global/process': 'off',

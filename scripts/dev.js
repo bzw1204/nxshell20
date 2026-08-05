@@ -4,6 +4,25 @@ const http = require('node:http')
 const path = require('node:path')
 const readline = require('node:readline')
 
+// Node 17+ OpenSSL 3 breaks webpack 5's internal MD4 hashing, so webpack-based
+// processes (vue-cli-service, devtools/buildservice) need --openssl-legacy-provider.
+// But Electron rejects that flag in NODE_OPTIONS, so env must be split per target.
+const LEGACY_FLAG = '--openssl-legacy-provider'
+
+function envForWebpack() {
+  const opts = (process.env.NODE_OPTIONS || '').split(/\s+/).filter(Boolean)
+  if (!opts.includes(LEGACY_FLAG)) opts.push(LEGACY_FLAG)
+  return { ...process.env, NODE_OPTIONS: opts.join(' ') }
+}
+
+function envForElectron() {
+  const opts = (process.env.NODE_OPTIONS || '').split(/\s+/).filter(x => x && x !== LEGACY_FLAG)
+  const env = { ...process.env }
+  if (opts.length) env.NODE_OPTIONS = opts.join(' ')
+  else delete env.NODE_OPTIONS
+  return env
+}
+
 const root = path.resolve(__dirname, '..')
 const shellDir = path.join(root, 'shell')
 const shellPackage = require(path.join(shellDir, 'package.json'))
@@ -108,10 +127,10 @@ function runCommand(name, cmd, args, cwd, env = process.env) {
   return child
 }
 
-function runBuild(name, cmd, args, cwd) {
+function runBuild(name, cmd, args, cwd, env = process.env) {
   const child = spawn(cmd, args, {
     cwd,
-    env: process.env,
+    env,
     detached: true,
     stdio: ['ignore', 'pipe', 'pipe']
   })
@@ -132,16 +151,16 @@ function waitForChild(child) {
 }
 
 console.log('Building ptservices...')
-const buildChild = runBuild('ptservices-build', 'node', ['devtools/buildservice.js'], shellDir)
+const buildChild = runBuild('ptservices-build', 'node', ['devtools/buildservice.js'], shellDir, envForWebpack())
 const buildPromise = waitForChild(buildChild)
 
-runCommand('shell', 'npm', ['run', 'serve'], shellDir)
+runCommand('shell', 'npm', ['run', 'serve'], shellDir, envForWebpack())
 
 Promise.all([buildPromise, waitForServer('http://localhost:8080')])
   .then(() => {
     console.log('Shell dev server ready, starting core...')
     const env = {
-      ...process.env,
+      ...envForElectron(),
       POWERTOOLS_DEV_PACKAGE: JSON.stringify(injectAppPackage)
     }
     runCommand('core', 'npm', ['run', 'dev'], coreDir, env)
